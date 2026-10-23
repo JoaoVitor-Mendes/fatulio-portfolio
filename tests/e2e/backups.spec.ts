@@ -1,0 +1,51 @@
+import { join } from "node:path";
+import fs from "node:fs/promises";
+import { buildHistoryPdf } from "../fixtures/synthetic/itau-history.js";
+import { test, expect } from "./fixtures.js";
+import { InvoiceLibrary } from "../../src/local/library.js";
+
+test("cópia local validada e restauração isolada preservam categorias, origem e biblioteca ativa", async ({ page, app }) => {
+  await page.goto(app.url); await page.locator("#welcome-import").click();
+  await page.locator("#pdf").setInputFiles({ name: "fatura-ficticia.pdf", mimeType: "application/pdf", buffer: await buildHistoryPdf("january") });
+  await page.locator("#import-submit").click(); await expect(page.locator("#row-count")).toHaveText("3 registros");
+  await page.locator("#records .row-category").first().selectOption("cat-food");
+  await expect(page.locator("#notice")).toContainText("Categoria salva");
+  const before = (await app.library.list()).invoices;
+  const original = await app.library.get(before[0]!.id);
+  await page.locator("#open-backups").click();
+  await expect(page.locator("#backup-list-note")).toContainText("Nenhuma cópia");
+  await expect(page.locator("#validate-backup")).toBeDisabled();
+  await expect(page.locator("#backups-dialog")).toContainText("dados financeiros legíveis");
+  await page.locator("#create-backup").click();
+  await expect(page.locator("#backup-result")).toContainText("Cópia criada e validada. 1 fatura(s)");
+  await page.locator("#validate-backup").click();
+  await expect(page.locator("#backup-result")).toContainText("Cópia válida");
+  await page.locator("#restore-backup").click();
+  await expect(page.locator("#backup-result")).toContainText("Restauração concluída em pasta separada");
+  await expect(page.locator("#backup-result")).toContainText("não foi substituída");
+  const paths = await fs.readdir(join(app.library.root, ".recovery", "restores"));
+  expect(paths).toHaveLength(1);
+  const restored = new InvoiceLibrary(join(app.library.root, ".recovery", "restores", paths[0]!));
+  expect(await restored.get(before[0]!.id)).toEqual(original);
+  expect(await app.library.get(before[0]!.id)).toEqual(original);
+  await page.setViewportSize({ width: 480, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
+  await page.screenshot({ path: "tmp/backup-local-narrow.png", fullPage: true });
+  await page.keyboard.press("Escape"); await expect(page.locator("#backups-dialog")).not.toBeVisible();
+  await expect(page.locator("#records .row-category").first()).toHaveValue("cat-food");
+});
+
+test("erro de validação libera controles e não cria restauração parcial", async ({ page, app }) => {
+  await page.goto(app.url); await page.locator("#open-backups").click();
+  await expect(page.locator("#backup-list-note")).toContainText("Nenhuma cópia");
+  await page.locator("#create-backup").click();
+  await expect(page.locator("#backup-result")).toContainText("Cópia criada");
+  const id = await page.locator("#backup-select").inputValue();
+  await fs.writeFile(join(app.library.root, ".recovery", "backups", `backup-${id}.json`), "{}");
+  await page.locator("#restore-backup").click();
+  await expect(page.locator("#backup-error")).toContainText("Cópia inválida");
+  await expect(page.locator("#backups-dialog")).toHaveAttribute("aria-busy", "false");
+  await expect(page.locator("#create-backup")).toBeEnabled();
+  await expect(fs.readdir(join(app.library.root, ".recovery", "restores"))).rejects.toMatchObject({ code: "ENOENT" });
+  await page.locator("#close-backups").click(); await expect(page.locator("#backups-dialog")).not.toBeVisible();
+});

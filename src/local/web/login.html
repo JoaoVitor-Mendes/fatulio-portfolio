@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Entrar · Fatulio</title><link rel="stylesheet" href="/auth.css">
+  <script src="/login.js" type="module"></script>
+</head>
+<body>
+  <main class="login-card">
+    <a class="brand" href="/login" aria-label="Fatulio, entrada"><span>F</span>fatulio.</a>
+    <p class="eyebrow">SOMENTE NESTE COMPUTADOR</p>
+    <h1>Seu controle de gastos começa aqui</h1>
+    <p>Entre para consultar suas faturas, organizar compras e acompanhar seus gastos.</p>
+    <form id="login-form">
+      <label for="login-password">Sua senha</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256" autofocus>
+      <p id="login-error" role="alert" hidden></p>
+      <button id="login-submit" type="submit">Entrar</button>
+    </form>
+    <p class="recovery">Esqueceu a senha? No terminal deste computador, execute <code>pnpm auth:reset</code>. A recuperação encerra os acessos anteriores.</p>
+  </main>
+</body>
+</html>

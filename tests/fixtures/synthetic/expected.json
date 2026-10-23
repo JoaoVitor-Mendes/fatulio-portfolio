@@ -1,0 +1,75 @@
+{
+  "syntheticOnly": true,
+  "disclaimer": "FIXTURE SINTETICA (synthetic-only) - DADOS FICTICIOS - LAYOUT NAO REPRESENTA O ITAU REAL",
+  "note": "Valores escritos a mao no gerador (generate.mjs); nunca produzidos por parser. O layout NAO representa o Itau real.",
+  "institution": "ITAU",
+  "fixture": "synthetic-invoice.pdf",
+  "pdfSha256": "582dcd96fc6131a452e93bedd5fd46a2276a9725dbcdbc9874576f44928f5ca2",
+  "transactions": [
+    {
+      "date": "05/01",
+      "description": "LOJA ALFA FICTICIA",
+      "amountCents": 12345,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": "1111"
+    },
+    {
+      "date": "12/01",
+      "description": "MERCADO BETA FICTICIO",
+      "amountCents": 5000,
+      "type": "PURCHASE",
+      "installment": {
+        "number": 3,
+        "total": 10
+      },
+      "cardLastFour": "1111"
+    },
+    {
+      "date": "15/01",
+      "description": "ESTORNO LOJA ALFA",
+      "amountCents": -2000,
+      "type": "REFUND",
+      "installment": null,
+      "cardLastFour": "1111"
+    },
+    {
+      "date": "20/01",
+      "description": "PAGAMENTO EFETUADO",
+      "amountCents": -50000,
+      "type": "PAYMENT",
+      "installment": null,
+      "cardLastFour": "1111"
+    },
+    {
+      "date": "07/01",
+      "description": "POSTO GAMA FICTICIO",
+      "amountCents": 9990,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": "2222"
+    },
+    {
+      "date": "09/01",
+      "description": "CAFE DELTA FICTICIO",
+      "amountCents": 1,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": "2222"
+    },
+    {
+      "date": "10/01",
+      "description": "COMPRA SEM CARTAO IDENTIFICADO",
+      "amountCents": 4550,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null
+    }
+  ],
+  "summary": {
+    "purchasesCents": 31886,
+    "refundsCents": -2000,
+    "paymentsCents": -50000,
+    "totalCents": 29886
+  }
+}

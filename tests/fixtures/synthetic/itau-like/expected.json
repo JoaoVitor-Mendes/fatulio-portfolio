@@ -1,0 +1,489 @@
+{
+  "syntheticOnly": true,
+  "disclaimer": "FIXTURE SINTETICA (synthetic-only) - DADOS FICTICIOS - NAO REPRESENTA FATURA REAL",
+  "note": "Referencia escrita a mao em data.mjs; nunca produzida por parser. Layout estruturalmente equivalente a hipoteses; 100% sintetico; nao comprova compatibilidade com faturas reais.",
+  "institution": "ITAU",
+  "fixture": "itau-like-invoice.pdf",
+  "pdfSha256": "a1593711953d8aee3e388b37003b584af0881fd3b5abda1343b20f73bc8fa9d1",
+  "pageCount": 4,
+  "columns": {
+    "LEFT": {
+      "x": 40
+    },
+    "RIGHT": {
+      "x": 310
+    }
+  },
+  "summary": {
+    "previousInvoiceCents": 120000,
+    "paymentDate": "10/02",
+    "paymentCents": -100000,
+    "financedBalanceCents": 20000,
+    "currentLaunchesCents": 239636,
+    "totalInvoiceCents": 260833,
+    "minimumPaymentCents": 39100,
+    "dueDate": "10/03/2025",
+    "creditLimitCents": 500000
+  },
+  "totalCurrentLaunchesPrintedCents": 239636,
+  "payments": {
+    "items": [
+      {
+        "page": 2,
+        "rawLine": "10/02 PAGAMENTO EFETUADO -1.000,00",
+        "date": "10/02",
+        "description": "PAGAMENTO EFETUADO",
+        "amountCents": -100000,
+        "type": "PAYMENT",
+        "isConsumption": false
+      }
+    ],
+    "totalCents": -100000,
+    "isConsumption": false
+  },
+  "transactions": [
+    {
+      "page": 2,
+      "column": "LEFT",
+      "row": 1,
+      "rawLine": "03/02 LOJA EXEMPLO 01 123,45",
+      "date": "03/02",
+      "description": "LOJA EXEMPLO 01",
+      "amountCents": 12345,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 2,
+      "column": "RIGHT",
+      "row": 1,
+      "rawLine": "04/02 MERCADO EXEMPLO 02 87,60",
+      "date": "04/02",
+      "description": "MERCADO EXEMPLO 02",
+      "amountCents": 8760,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 2,
+      "column": "LEFT",
+      "row": 2,
+      "rawLine": "05/02 POSTO EXEMPLO 03 210,00",
+      "date": "05/02",
+      "description": "POSTO EXEMPLO 03",
+      "amountCents": 21000,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 2,
+      "column": "RIGHT",
+      "row": 2,
+      "rawLine": "06/02 FARMACIA EXEMPLO 04 45,90",
+      "date": "06/02",
+      "description": "FARMACIA EXEMPLO 04",
+      "amountCents": 4590,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 2,
+      "column": "LEFT",
+      "row": 3,
+      "rawLine": "07/02 RESTAURANTE EXEMPLO 05 0,99",
+      "date": "07/02",
+      "description": "RESTAURANTE EXEMPLO 05",
+      "amountCents": 99,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 2,
+      "column": "RIGHT",
+      "row": 3,
+      "rawLine": "08/02 CINEMA EXEMPLO 06 64,00",
+      "date": "08/02",
+      "description": "CINEMA EXEMPLO 06",
+      "amountCents": 6400,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 2,
+      "column": "LEFT",
+      "row": 4,
+      "rawLine": "09/02 LIVRARIA EXEMPLO 07 1.234,56",
+      "date": "09/02",
+      "description": "LIVRARIA EXEMPLO 07",
+      "amountCents": 123456,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 2,
+      "column": "RIGHT",
+      "row": 4,
+      "rawLine": "11/02 APP EXEMPLO 08 29,90",
+      "date": "11/02",
+      "description": "APP EXEMPLO 08",
+      "amountCents": 2990,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 3,
+      "column": "LEFT",
+      "row": 1,
+      "rawLine": "13/02 LOJA EXEMPLO 10 150,00",
+      "date": "13/02",
+      "description": "LOJA EXEMPLO 10",
+      "amountCents": 15000,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 3,
+      "column": "RIGHT",
+      "row": 1,
+      "rawLine": "14/02 PAPELARIA EXEMPLO 11 33,33",
+      "date": "14/02",
+      "description": "PAPELARIA EXEMPLO 11",
+      "amountCents": 3333,
+      "type": "PURCHASE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 3,
+      "column": "LEFT",
+      "row": 2,
+      "rawLine": "15/02 ELETRO EXEMPLO 13 03/10 250,00",
+      "date": "15/02",
+      "description": "ELETRO EXEMPLO 13",
+      "amountCents": 25000,
+      "type": "PURCHASE",
+      "installment": {
+        "number": 3,
+        "total": 10
+      },
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 3,
+      "column": "RIGHT",
+      "row": 2,
+      "rawLine": "16/02 ESTORNO LOJA EXEMPLO 01 -50,00",
+      "date": "16/02",
+      "description": "ESTORNO LOJA EXEMPLO 01",
+      "amountCents": -5000,
+      "type": "REFUND",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 3,
+      "column": "LEFT",
+      "row": 3,
+      "rawLine": "18/02 ANUIDADE EXEMPLO 19,90",
+      "date": "18/02",
+      "description": "ANUIDADE EXEMPLO",
+      "amountCents": 1990,
+      "type": "FEE",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [],
+      "requiresReview": false
+    },
+    {
+      "page": 3,
+      "column": "RIGHT",
+      "row": 3,
+      "rawLine": "19/02 AJUSTE EXEMPLO XYZ 5,00",
+      "date": "19/02",
+      "description": "AJUSTE EXEMPLO XYZ",
+      "amountCents": 500,
+      "type": "UNKNOWN",
+      "installment": null,
+      "cardLastFour": null,
+      "reviewReasons": [
+        "UNKNOWN_TYPE"
+      ],
+      "requiresReview": true
+    }
+  ],
+  "international": {
+    "transactions": [
+      {
+        "page": 3,
+        "rawLine": "20/02 SERVICO EXEMPLO INTL USD 20,00 COT 5,0000 100,00",
+        "date": "20/02",
+        "description": "SERVICO EXEMPLO INTL",
+        "currency": "USD",
+        "foreignAmount": "20.00",
+        "exchangeRate": "5.0000",
+        "amountBrlCents": 10000,
+        "type": "PURCHASE"
+      },
+      {
+        "page": 3,
+        "rawLine": "21/02 ASSINATURA EXEMPLO INTL EUR 15,50 COT 5,5000 85,25",
+        "date": "21/02",
+        "description": "ASSINATURA EXEMPLO INTL",
+        "currency": "EUR",
+        "foreignAmount": "15.50",
+        "exchangeRate": "5.5000",
+        "amountBrlCents": 8525,
+        "type": "PURCHASE"
+      }
+    ],
+    "iofCents": 648,
+    "totalTransactionsBrlCents": 18525,
+    "totalLaunchesBrlCents": 19173
+  },
+  "futureInstallments": {
+    "isProjection": true,
+    "isExpense": false,
+    "items": [
+      {
+        "page": 3,
+        "rawLine": "04/2025 ELETRO EXEMPLO 13 04/10 250,00",
+        "dueMonth": "04/2025",
+        "description": "ELETRO EXEMPLO 13",
+        "installment": {
+          "number": 4,
+          "total": 10
+        },
+        "amountCents": 25000
+      },
+      {
+        "page": 3,
+        "rawLine": "05/2025 ELETRO EXEMPLO 13 05/10 250,00",
+        "dueMonth": "05/2025",
+        "description": "ELETRO EXEMPLO 13",
+        "installment": {
+          "number": 5,
+          "total": 10
+        },
+        "amountCents": 25000
+      },
+      {
+        "page": 4,
+        "rawLine": "06/2025 ELETRO EXEMPLO 13 06/10 250,00",
+        "dueMonth": "06/2025",
+        "description": "ELETRO EXEMPLO 13",
+        "installment": {
+          "number": 6,
+          "total": 10
+        },
+        "amountCents": 25000
+      },
+      {
+        "page": 4,
+        "rawLine": "07/2025 ELETRO EXEMPLO 13 07/10 250,00",
+        "dueMonth": "07/2025",
+        "description": "ELETRO EXEMPLO 13",
+        "installment": {
+          "number": 7,
+          "total": 10
+        },
+        "amountCents": 25000
+      },
+      {
+        "page": 4,
+        "rawLine": "08/2025 ELETRO EXEMPLO 13 08/10 250,00",
+        "dueMonth": "08/2025",
+        "description": "ELETRO EXEMPLO 13",
+        "installment": {
+          "number": 8,
+          "total": 10
+        },
+        "amountCents": 25000
+      },
+      {
+        "page": 4,
+        "rawLine": "09/2025 ELETRO EXEMPLO 13 09/10 250,00",
+        "dueMonth": "09/2025",
+        "description": "ELETRO EXEMPLO 13",
+        "installment": {
+          "number": 9,
+          "total": 10
+        },
+        "amountCents": 25000
+      },
+      {
+        "page": 4,
+        "rawLine": "10/2025 ELETRO EXEMPLO 13 10/10 250,00",
+        "dueMonth": "10/2025",
+        "description": "ELETRO EXEMPLO 13",
+        "installment": {
+          "number": 10,
+          "total": 10
+        },
+        "amountCents": 25000
+      }
+    ],
+    "nextInvoiceCents": 25000,
+    "otherInvoicesCents": 150000,
+    "totalFutureCents": 175000
+  },
+  "limits": {
+    "totalCents": 500000,
+    "usedCents": 312000,
+    "availableCents": 188000
+  },
+  "charges": {
+    "items": [
+      {
+        "page": 4,
+        "label": "Juros do rotativo",
+        "amountCents": 612,
+        "type": "FEE"
+      },
+      {
+        "page": 4,
+        "label": "Juros de mora",
+        "amountCents": 85,
+        "type": "FEE"
+      },
+      {
+        "page": 4,
+        "label": "Multa por atraso",
+        "amountCents": 400,
+        "type": "FEE"
+      }
+    ],
+    "totalCents": 1097
+  },
+  "pending": [
+    {
+      "kind": "INCOMPLETE_LINE",
+      "page": 2,
+      "column": "LEFT",
+      "row": 5,
+      "rawLine": "12/02 LOJA EXEMPLO 09",
+      "missing": [
+        "amount"
+      ],
+      "outcome": "rejeitada na extracao; nenhum valor ficticio"
+    },
+    {
+      "kind": "UNRECOGNIZED_LINE",
+      "page": 2,
+      "column": "RIGHT",
+      "row": 5,
+      "rawLine": "REF 7731 ?? ITEM NAO CLASSIFICADO ##",
+      "outcome": "pendente de revisao; nao interpretada"
+    }
+  ],
+  "reconciliation": [
+    {
+      "name": "paymentsTotal",
+      "statedCents": -100000,
+      "computedCents": -100000,
+      "status": "VERIFIED",
+      "basis": "soma dos pagamentos listados"
+    },
+    {
+      "name": "financedBalance",
+      "statedCents": 20000,
+      "computedCents": 20000,
+      "status": "VERIFIED",
+      "basis": "anterior + pagamento"
+    },
+    {
+      "name": "internationalTransactionsTotal",
+      "statedCents": 18525,
+      "computedCents": 18525,
+      "status": "VERIFIED",
+      "basis": "soma das conversoes BRL"
+    },
+    {
+      "name": "internationalLaunchesTotal",
+      "statedCents": 19173,
+      "computedCents": 19173,
+      "status": "VERIFIED",
+      "basis": "transacoes inter. + IOF"
+    },
+    {
+      "name": "currentLaunchesTotal",
+      "statedCents": 239636,
+      "computedCents": 239636,
+      "status": "VERIFIED",
+      "basis": "nacionais (compras, estorno, tarifa, desconhecido) 220463 + inter. 19173; exclui linha incompleta/nao reconhecida"
+    },
+    {
+      "name": "futureInstallmentsTotal",
+      "statedCents": 175000,
+      "computedCents": 175000,
+      "status": "VERIFIED",
+      "basis": "proxima fatura + demais faturas"
+    },
+    {
+      "name": "creditLimits",
+      "statedCents": 500000,
+      "computedCents": 500000,
+      "status": "VERIFIED",
+      "basis": "utilizado + disponivel"
+    },
+    {
+      "name": "chargesTotal",
+      "statedCents": 1097,
+      "computedCents": 1097,
+      "status": "VERIFIED",
+      "basis": "soma dos encargos"
+    },
+    {
+      "name": "invoiceTotal",
+      "statedCents": 260833,
+      "computedCents": 260733,
+      "differenceCents": -100,
+      "status": "DIFFERENCE",
+      "basis": "saldo financiado + lancamentos atuais + encargos; diferenca DELIBERADA, sem explicacao"
+    }
+  ],
+  "hypotheses": [
+    "H1: layout 100% sintetico, estruturalmente equivalente a hipoteses sobre faturas de cartao; nao comprova compatibilidade com faturas reais nem suporte ao Itau.",
+    "H2: lancamentos nacionais em duas colunas (x=40 e x=310) com a mesma ordenada por linha; a ordem do content stream intercala as colunas.",
+    "H3: cada lancamento e um unico trecho de texto 'dd/mm descricao valor'; parcela no formato NN/TT antes do valor; valor negativo usa sinal '-'.",
+    "H4: cartao fora do escopo do fluxo Itau (Emenda 1 do ADR-003): linhas nao trazem identificador de cartao, cardLastFour permanece null e isso, por si so, NAO gera motivo de revisao nem requiresReview; requiresReview so ocorre por outro motivo real (ex.: UNKNOWN_TYPE) e as pendencias de linha incompleta/nao reconhecida ficam fora das transacoes validadas.",
+    "H5: Total desta fatura = Saldo financiado + Lancamentos atuais + Encargos (hipotese de conciliacao; o PDF imprime valor diferente de proposito).",
+    "H6: Lancamentos atuais = nacionais (inclui estorno, tarifa e ajuste) + internacionais em BRL (inclui IOF); pagamentos nao entram.",
+    "H7: parcelas futuras sao projecao, nao despesas; a parcela do ciclo vale somente o valor cobrado nele (amountCents).",
+    "H8: encargos sao listados a parte e nao sao lancamentos validados da secao de compras.",
+    "H9: o ajuste 'AJUSTE EXEMPLO XYZ' tem tipo indeterminado (UNKNOWN) por hipotese de classificacao.",
+    "H10: IOF (6,48) e valor impresso ficticio; nao deriva de nenhuma regra tributaria."
+  ]
+}

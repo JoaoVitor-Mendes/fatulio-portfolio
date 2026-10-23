@@ -1,0 +1,31 @@
+{
+  "name": "fatulio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Organizacao e analise pessoal de faturas de cartao de credito",
+  "packageManager": "pnpm@12.11.2",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "poc:itau": "node --disable-warning=ExperimentalWarning --import ./src/cli/register.mjs src/cli/bin.ts",
+    "local": "node --disable-warning=ExperimentalWarning --import ./src/cli/register.mjs src/local/bin.ts",
+    "local:auth": "node --disable-warning=ExperimentalWarning --import ./src/cli/register.mjs src/local/bin.ts --auth",
+    "auth:setup": "node --disable-warning=ExperimentalWarning --import ./src/cli/register.mjs src/auth/bin.ts setup",
+    "auth:reset": "node --disable-warning=ExperimentalWarning --import ./src/cli/register.mjs src/auth/bin.ts reset",
+    "package:runtime": "node scripts/package-runtime.ts",
+    "start:production": "node --disable-warning=ExperimentalWarning --import ./src/cli/register.mjs src/local/production.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.4.299",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "^26.6.5",
+    "pdf-lib": "^1.17.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.3"
+  }
+}

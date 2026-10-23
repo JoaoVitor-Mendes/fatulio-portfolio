@@ -1,0 +1,51 @@
+# Dependências e arquivos gerados
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+.cache/
+
+# Configurações locais e credenciais
+.env
+acme.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dados financeiros locais e artefatos de processamento
+/data/
+/imports/
+/private-fixtures/
+/faturas itau/
+/outputs/
+/reports/private/
+/reports/sensitive/
+/reports/financial/
+/artifacts/financial/
+/tmp/
+*.log
+*.sensitive.*
+*.financial.*
+
+# Documentos financeiros são privados por padrão; somente fixtures sintéticas de teste podem ser versionadas.
+*.pdf
+*.xlsx
+*.csv
+!tests/fixtures/synthetic/**/*.pdf
+!tests/fixtures/synthetic/**/*.xlsx
+!tests/fixtures/synthetic/**/*.csv
+
+# Artefatos do editor e do sistema operacional
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Esta cópia pública não recebe configuração operacional nem histórico interno.
+/deploy/
+/.qodo/
+/AGENTS.md

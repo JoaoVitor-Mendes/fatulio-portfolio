@@ -1,0 +1,716 @@
+{
+  "date": "2026-10-22",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "fd7c4ea9512b667a1901952e067ad18457d11433e5072eaa9b091f9f7405e8c6",
+      "modifiedForPortfolio": true
+    },
+    {
+      "path": "docs/screenshots/dashboard-desktop.png",
+      "sha256": "0607b521a1b7783fff0ed45559dd3a3b66621ef2a601e5c86b42cabebf3367ff",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "docs/screenshots/dashboard-mobile.png",
+      "sha256": "f4fbc7b7a974d944779b563bb61e10366961a004b5fc4e1379b18f4240b02578",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "package.json",
+      "sha256": "1062ebdd878633b6c848202e143ff46ec2dc8561efa171ab1e531eff394bbd00",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "8b4254b4fa3141c4a02862f35560bd582d402f3f3c952d74f31ba0950d1cec68",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "c4b64f362409b133257d4b5d07479e5b642c44b9d1eddcdb51011cf12a45aeb2",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "scripts/package-runtime.ts",
+      "sha256": "5c19fc72645c259b214e1ad9032f7db539c084f8cb4bc4544268dcdb85039820",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/analytics/dashboard.ts",
+      "sha256": "c9dc23ced3c914a5e16f1568bcff2a449bbdb57f627d3947f7f5f0dab5f950a3",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/auth/bin.ts",
+      "sha256": "6222a85177f47c374d68947b624a6a48dbf4e6b57d51b89408cb0f16b09ef62c",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/auth/credentials.ts",
+      "sha256": "42c4c7bbcbe168bec278bfb9d7bfddd0635c97a841e2028595f2a7ed447019b6",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/auth/prompt.ts",
+      "sha256": "3c81b5d6e826ea525a04ccd1a1ff1bb761574dd2400ab6190f9a1a2dd008e5e0",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/auth/session.ts",
+      "sha256": "30365b60c3f1dff023440bfe0fbfd71f91891f4a334eb8b87c7d90d536e245d2",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/backup/schema.ts",
+      "sha256": "a5d9a51236fb5e77a5bf94bdeb162f526c05b0c5dabbe20b101705d34242c4d9",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/backup/service.ts",
+      "sha256": "39eda0086468f2adbfdcc98ae26dd47ac90fdae0a65a9761f99e4aedd7bf7ce7",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/categories/repository.ts",
+      "sha256": "0b0476f8a2b02a20fa73b5f8a934e49e0978a5286c2322989afd10cf41bfb98b",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/categories/schema.ts",
+      "sha256": "b34f01908e8672398b83532f551ff92ebd5ad1596c1780b33196cc944f4d226e",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/cli/args.ts",
+      "sha256": "c2a06295af71793cc5d2e2befbee06769a6679943777d9900f4d32b0c6e1d283",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/cli/bin.ts",
+      "sha256": "8d972d124afb316b01f3979fcd1600cf9ebec12889849c3922a8eaae3c638c48",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/cli/diagnose-report.ts",
+      "sha256": "b69c0926dd7e21d6cd8d8d52743de5c80929c64690250ba9c501fc6e8012f488",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/cli/exit-codes.ts",
+      "sha256": "6293b3b052331ad1a44da149f9b5ac8d799f78800d6c9da815be5d9d2af7ec4a",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/cli/main.ts",
+      "sha256": "5cbaf38402ab0fc43b8b3a82b2c0812941308d68c88f94e96c027d42673b9d29",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/cli/parse-report.ts",
+      "sha256": "d0410a676be3febe5b6df200ed1c3c82526970d51120f15364e4e4613709d083",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/cli/prompt.ts",
+      "sha256": "389ea7768d8a4bcaeced6b284fed9c18d6aee328d8d4ec1f00dbe8d38d31fdd4",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/cli/register.mjs",
+      "sha256": "6a4d4446a90af8fe01d1f1baa42c16a2a5d2e24a2058c6cfde1474fdfdc8ebc4",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/cli/report.ts",
+      "sha256": "031c0ce21f7c0725a253d61c6ac0a63919d6e4dec8a77be4934093d40d6afb8c",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/config/local.ts",
+      "sha256": "7dce751a5be2c2e06e7687cef3d35730dd3bda3a78399896946b81efb52a3889",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/config/production.ts",
+      "sha256": "ce3f3b3ce4d0b5fccf19c6bed921c71e9abde7f31c542db75c739a405a088d27",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/audit.ts",
+      "sha256": "c856abe8e5c46f8a409cc13aa9328e0260bb050e51f0cabf5f5d1f6bdc67b87c",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/auxiliary.ts",
+      "sha256": "1252066557c618e81752764d2e73bdc5556eebf6994165916c18c5016492ef90",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/component-checks.ts",
+      "sha256": "21b0ddcc46773a191b613da946b4f75fdbf73faa9c2bf563a2fc4c31b6b4d71a",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/diagnose.ts",
+      "sha256": "eba9d1e962cbfdc4e55ce2131eec8c15fb04ba115c2d67becba41d9da3c39f3c",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/diagnostics.ts",
+      "sha256": "08ebbce1c66edd964eeb8a5c999b15151914d13dce5b8115b83a6d2659428f7d",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/errors.ts",
+      "sha256": "4ed823312511156011d71a43db832e1fedb5984ae0b13f0fb2bdcb92261ec4f2",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/geometry.ts",
+      "sha256": "9f6c3d1ed505e2f1a7713e04fcfce64e52d41eafbe9c3503e5e6908b44786b86",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/index.ts",
+      "sha256": "63f9b5d58bb8adea113b5964385705b258036c99b373e5e8748372d116eb87d2",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/layout-match.ts",
+      "sha256": "7cad3b642a8a7f31851441cb63526d9952777af1d2778c895e9845b83ab97c62",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/lines.ts",
+      "sha256": "06e58d6d3b4ba92d7662f3c4fce3e0835d362349f5b0debd88bb67b81383011f",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/parse.ts",
+      "sha256": "55776f0df4eae5a266e693f9f8d732be1f5f8760c522d9b8ee413862f9637722",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/README.md",
+      "sha256": "72eee138cef064ae2b5d27af3f1e9d9f52e2740db2be50e79b50db5c172f2cb5",
+      "modifiedForPortfolio": true
+    },
+    {
+      "path": "src/institutions/itau/schema.ts",
+      "sha256": "e3373c44e06346dbe1b7e05cb44952ccaf6d9b892f6cdbb4871187b3ce80e4ec",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/institutions/itau/sections.ts",
+      "sha256": "5cfb4060ed390712b129a9548a7e5d88ae2ae583d97899acc87f2b23ab87d0f4",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/bin.ts",
+      "sha256": "cd89cd22a3833aff35a5a14bc32865ffb7c2dc8ffb131f1cfe54888f2d37e458",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/demo-bin.ts",
+      "sha256": "bc50f53b7a8d7822ae3abb84991adc7d52ddad425fc38f2571dc2b0f8f7c4c01",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/demo-seed.ts",
+      "sha256": "d7cd05fec5f9aa5484e1bb55eed1da29da9d7c12d066d5ddc47e1f1215a6edf9",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/demo.ts",
+      "sha256": "7ba7ffecaa1bd6b35ae199cb10ee0f3047c8859aae1bf70972bdf72eaf2b3dbb",
+      "modifiedForPortfolio": true
+    },
+    {
+      "path": "src/local/errors.ts",
+      "sha256": "348f71fe2b12749829873782c824cb3d7442ab4471871b5bd3cb7cdb8d6b74e1",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/import.ts",
+      "sha256": "4202d5505093579e81f9f337c6fe47c81560a95ee33524fbe489db931cfc6947",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/library.ts",
+      "sha256": "5c0aac3c8507724897b0735aa0bdf2926d246bbf8d570d65aa3df780f697b901",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/production.ts",
+      "sha256": "472199dde9df7a4e266e9bcb2b27ef423b044a28f75af21e76fca738f28372fc",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/server.ts",
+      "sha256": "f92c4659a508554ea92ba8f6ba35ae430c278e4018ecf7ded1269cbfe4f088cb",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/app.js",
+      "sha256": "6527978e79150d247aabbc92d1ca5eb8599710f8309b6c5b1f35bd491a65c48a",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/auth.css",
+      "sha256": "cd9bde7c76ee86499ac086d76d56ee6b84edb01c0c24278bdf7c927077fbf8a9",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/backups.js",
+      "sha256": "ee00cb07541e60c57eae44ba86c2d03b875e8ff693fc14fe0db59206f5d0d932",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/dashboard.js",
+      "sha256": "ce920c2a32ab1b838c97a6454ac3f939d020dd2c31528c5d6b3a655d8de8bc3a",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/demo.html",
+      "sha256": "4e41c1249f0fbd58aac36fb22b585abc60eb46ab7018be1314a744d43c7e5e29",
+      "modifiedForPortfolio": true
+    },
+    {
+      "path": "src/local/web/demo.js",
+      "sha256": "f27a66e6aea3f22ce808474ae8fc192b4fe54bb05088aa350476a2e1e61212b1",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/importer.js",
+      "sha256": "cc377b019fdd64340c579c5f2894daf895e4a783beeea336adac340073866e7f",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/index.html",
+      "sha256": "a7c5d5a403b8a9c7ea6940419e667b571224ea3f2b99ee12a85e6dbb636400e1",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/login.html",
+      "sha256": "5977d610798ca2b7a9699dfb03420c4e6ef3b7b4b3883ba9f6b84836aa589f65",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/login.js",
+      "sha256": "8b10d506933cf409dc6711411a67a94a12a7f8f1fc6c3c40806cfe0dae34cb6c",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/local/web/style.css",
+      "sha256": "32f623ebeca9c76346bd4d4bdcc54a97fe2bad22273483cf35ad9fb8411f2eca",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/money/index.ts",
+      "sha256": "8631909be75d9a2c6c479bbc96a0fa126d71e2e7b50e17f10e070aa1a6feaa59",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/money/parse.ts",
+      "sha256": "e297e8e0c4707fe662220a1cba319b2c28b55ea2f32408a8bf8439ebed805539",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/pdf/errors.ts",
+      "sha256": "effa4c0b97d7be6af1bbe7911fe2dbca9c8c8e2d42fc89167ec52c1d02f2e59a",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/pdf/extract.ts",
+      "sha256": "7cae861169d78bc7ae93020c4f4a9ac0ede313e2a510456670a6a4c9f47c4d18",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/pdf/index.ts",
+      "sha256": "1bf91c047176d4997ec32e6072e5bde7e8d844ea15bd83e36d1c223df613527a",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/schemas/index.ts",
+      "sha256": "a4ec9fbdd90027c2c4168bbce8ab16f8ce966ea56cf72159740a5d444dd68bd0",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/schemas/invoice.test.ts",
+      "sha256": "a7999e248fed0ba824cefa51ac425d7eb9d1183f3607f7a5b52bc344af466b6b",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "src/schemas/invoice.ts",
+      "sha256": "bb68870541629ab94fafc4130e001a5ef5b419e27a47b5c35c21d1308119a1e4",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/analytics/dashboard.test.ts",
+      "sha256": "e1b7b8e48b957142486e8f13d17fa5dc52171f270466d6fb26ab68f7b899be48",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/auth/credentials.test.ts",
+      "sha256": "92903539a801c557cd02a75c249b6ab0b7c55c1dd56e4c2d9aa5cb366ae34900",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/auth/http.test.ts",
+      "sha256": "6b4c6d9c672b86b69daeddd31fae9595349ad1a54d4d336bdf59007163744aa1",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/auth/prompt.test.ts",
+      "sha256": "00a0193ef95676943944273bf609d588be6f4ba012c6a541e4ce35355af05b74",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/auth/session.test.ts",
+      "sha256": "b086e7ba31550cadf0de139644d024ffb7982465b2a1972e968838a77258417e",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/backup/http.test.ts",
+      "sha256": "8d34843ab33cd92d0fe2c1020d19b29fbb30b0927982cab246a33a36ed4782d0",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/backup/service.test.ts",
+      "sha256": "7a104fd519bbd9bf308c881969c573a6c8a49693be0a6c2f7120630d417f71ee",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/categories/repository.test.ts",
+      "sha256": "c94cdd2c65730d6b37a19eef0a41ed7c183ade1642622f52137facd495a2d6c8",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/cli/cli.test.ts",
+      "sha256": "8a91724deb95368624fc8d9a78b1f3c93b58a57aa12ba97d27f1109f606237a3",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/cli/diagnose.test.ts",
+      "sha256": "457b4d5d8f6c684432ff2af14374777ff6337e17337b2ab77d1534bdeabc39a3",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/cli/e2e.test.ts",
+      "sha256": "e03e3c94446faf1253487c999bf5c6d5332f85e3300ff48faebcf38fbbec805f",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/cli/geometry.test.ts",
+      "sha256": "ce8d06e265f03bea7c0045e79d5bdfb73d49f3628ae521bc72f7f1c0c1a376da",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/cli/parse.test.ts",
+      "sha256": "121331dc606e8f7514ecf52953e66063154fd3f916183d7d01696ed7690cd1a8",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/cli/prompt-tty.test.ts",
+      "sha256": "a5e721baea3b4c8f2339a34370a619ea807ab6b65fe822a1ee6678e60b1a4ea3",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/e2e/auth.spec.ts",
+      "sha256": "633b6bd18103a5fea4b1a39413419c2c98c5bfc203263afbfbb2080478ef5355",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/e2e/backups.spec.ts",
+      "sha256": "4057391b34d6443537214bfc425a62171e9664774b19d30d7116564f1bd9c379",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/e2e/categories.spec.ts",
+      "sha256": "44445bf09363607a7edea4cc7abbeae20c24da2b7d8ea9ecb79cecb07a0b49b5",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/e2e/dashboard-loading.spec.ts",
+      "sha256": "d84f01854011bb022edf4cf92cda9a5ffe47697fde5203dc9ae8e7cc28762f6a",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/e2e/dashboard-rankings.spec.ts",
+      "sha256": "0794465cdb94c68916795fa2ebd9cac183407605ebea5e8e2f5f13e5f06105e6",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/e2e/demo.spec.ts",
+      "sha256": "b4b3ff15062e804320744a1e6107b0b58f09285c07a32eb751fb41210c1c64e6",
+      "modifiedForPortfolio": true
+    },
+    {
+      "path": "tests/e2e/fixtures.ts",
+      "sha256": "4470d915b3e7d030b0248a1e9e263d286513938e017288ca57f220c94fce7c22",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/e2e/history.spec.ts",
+      "sha256": "ce82df49ecf20ab1283541684c36d7654440dabe804224d3e55c7027e851a806",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/e2e/import-batch.spec.ts",
+      "sha256": "47a2ac9de19b33b70e4de6f73e69f1498a5ad6b4ffd9690997671522ebce64db",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/e2e/local.spec.ts",
+      "sha256": "11a9b8a7dcf04dfc9cbf4cccd30898dfbc50603a2470f7931b51d4a71a5f09e9",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/build.mjs",
+      "sha256": "c62305999fad9027b98b8099a5af42a7bcaab5f0959700e33b4110ad5a1ce551",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/expected.json",
+      "sha256": "d16f9867665dee7ff26fccf42f122937732084611665134cf732a38e7d1bc76c",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/fixture.test.ts",
+      "sha256": "25f55f6f3904e5f874463c47004570736c388cfbba616647e25e955898f0563a",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/generate.mjs",
+      "sha256": "48ad47cc24ea2ca2a0a32533973e0dd33c6995962c400cd2dc5b8db95162231a",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-geometric.ts",
+      "sha256": "dd5c6ef22b3a86a3d9cd1cc5a69681ff54db15c91e2d8d16b87f9df60f466e66",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-history.ts",
+      "sha256": "81b990ce38406f7dcaa57c0688273d415d9843d5aa4146ef0da4b0e016ca8d08",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/build.mjs",
+      "sha256": "6b47b58c385aba78e5567374461b340b513d7141da4c4614c81e8f1f77b0d8d6",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/data.mjs",
+      "sha256": "0758a77c2f6c527203286d2fc8aefce9b7df35e7735764cc5568819f434590de",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/expected.json",
+      "sha256": "7ccfbbdb57932ec81cde02ae4a40e59e28a8aeb766b9e7121161c228cfaf4bd3",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/fixture.test.ts",
+      "sha256": "8334f0595a3a6d2391bb4926dfe4bb3748ea4a9dda545f3dcb3624b663f79d11",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/generate.mjs",
+      "sha256": "cb096bef6c874399bf60d2eacb2651aca01a7429b01cd38cb0ba23796de1f0ce",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/itau-like-invoice.pdf",
+      "sha256": "a1593711953d8aee3e388b37003b584af0881fd3b5abda1343b20f73bc8fa9d1",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/pdf-crypto.mjs",
+      "sha256": "8ecffafbf1607ac02b478c154770d542d153ba671574ee715e56699740dfce33",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/README.md",
+      "sha256": "de55c4b7afec934ef2eaf832ea37eb32cc90fbc9412487a4a9d13ab4ca45f643",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/itau-like/SHA256SUMS",
+      "sha256": "a18ffcda7d63dc1fe461181c0cb8bb7ce787042a76e4b0178b1192fd52c53cc1",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/README.md",
+      "sha256": "9007d5428253c8cbedab9b4309dfc75b14f6f0a895484da150363fb363e0b137",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/SHA256SUMS",
+      "sha256": "80ef2d878029d7cc890774333e71627d1af80ea1c48527f36c51367beb61b164",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/fixtures/synthetic/synthetic-invoice.pdf",
+      "sha256": "582dcd96fc6131a452e93bedd5fd46a2276a9725dbcdbc9874576f44928f5ca2",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/golden/invoice.synthetic.golden.json",
+      "sha256": "eba8d11d11f66b5eec59c8d90fae08dd524c67f063fd4cd2bf59fca68e6dd9b9",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/anchored.test.ts",
+      "sha256": "cf7adad6988244da6346f76c380873f225782aef7a78987957316dbc6750fb0b",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/audit.test.ts",
+      "sha256": "77a2a4fdf2a61c0d66d9c2813c69bf5d00540704918ba706789f8dc1ab3e2971",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/auxiliary.test.ts",
+      "sha256": "29454319e7063845bfb8712e1fa3d46e0bb7cdd7c4df200bcb4260654abf8039",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/blocks.test.ts",
+      "sha256": "a4269fb62efd1007efe59945636c2c89c59ac4dd9e7502458c6a7abb6184d998",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/diagnose.test.ts",
+      "sha256": "6a994d193639587a6ebe925fb84f4c56a224b39562745f70025a4c1cb8103ea2",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/fragmented-text.test.ts",
+      "sha256": "0b9c51c549c50179d91f553472031f0857de8680fc24192e3b8d302a14fe2bcd",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/geometric.test.ts",
+      "sha256": "db23b50c08d45ad0e381d8cb24615b00263b6de4f13a960efa774aed90511e9e",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/geometry.test.ts",
+      "sha256": "89d3de3241c6a038d34f18e698d469f3e84545b1814052121e268f990721f6f5",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/lines.test.ts",
+      "sha256": "ce61511d956ad4bc263f3016a6228de913874907d4eb476c2aae8516cc60edf7",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/parse.test.ts",
+      "sha256": "df7bf7251e57b8d8c69b7ee5b6815e57359b1b7a466ddd05b23512e0b39419ff",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/itau/precision.test.ts",
+      "sha256": "f9503783ecbb3acf4969ad434749ff0a18e80493e5e0998565bd1738cb9c9e8b",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/local/history.test.ts",
+      "sha256": "f0831cbadb8ea27a4db4e29310b51f09913162a50eb6d246dd214723a3e4380c",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/local/library.test.ts",
+      "sha256": "e1b68affcb68549725e55ad457cdf816142811d380a1437358eab36230710bc4",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/local/server.test.ts",
+      "sha256": "bc70493997a19a46cfb0fd6fe987f895356ab8364abec300107c53c6ffb4d51c",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/money/parse.test.ts",
+      "sha256": "c983fe858893eda90d4af4eb20fc24cc2af458c1fa81b10d094c3f8bc173f77e",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/pdf/abort-read.test.ts",
+      "sha256": "3c2c851ac1a3f181481e9ca5c7671023e125b19c7f17b1a5009af76b4ecde6f7",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/pdf/abort-task.test.ts",
+      "sha256": "e90059777a46636454a5e94d69584f0ecd8516fbd233fdc3aff3a3b27d0cd692",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/pdf/cancel.test.ts",
+      "sha256": "a6df427b21e4e014eda922b9e3894887001f5f8dd6c40c6604749bf95cb44574",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/pdf/extract.test.ts",
+      "sha256": "31db7ae990a31e8959d27ab1e1644f4a21b9309609cd073888e5c539d7c4ee64",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/runtime/demo.test.ts",
+      "sha256": "660ed3cdff8bdcc19de9e3657ddafb75856b40915eb0ab8015d344d00fc5fce7",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/runtime/package.test.ts",
+      "sha256": "7c19a2cab116804bff44d9616f9c21aeaf4795b49c4ae157bb60f9063a57773e",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/runtime/production.test.ts",
+      "sha256": "e05bd12fc7377b87be23a9bbe0aa22d32562e1d029e1ad0b4ca93a465a9d659e",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/unit/card-scope.test.ts",
+      "sha256": "75f93d660b4628d9f0cf38e661ae89379138cd94514394a3b45c0cd3e0c6da94",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/unit/invoice-golden.test.ts",
+      "sha256": "c67ffc82d6798153be797101d00b08ffd7e8914d21e0eb221f006500639fef2c",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/unit/pdf-generic.test.ts",
+      "sha256": "d599d4367dcc820089b9586a7b1bfea0529b426a2ed8457c15a9370c4be8f365",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tests/unit/reconciliation-rule.test.ts",
+      "sha256": "94815242dc00cd7efc0fedeebcb89deab68c92343331bb5163ec64195105a536",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "df34fde6f75418095ab7ab33b4a69a680e3cf359a2deff197ce3b917689e92e7",
+      "modifiedForPortfolio": false
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "1399f410590e8084c28c306fa6bc69674e1af03b8a2fe363f38d764ea261f937",
+      "modifiedForPortfolio": false
+    }
+  ]
+}

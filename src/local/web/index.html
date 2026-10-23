@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fatulio · Faturas locais</title><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Fatulio, início"><span class="brand-icon">F</span>fatulio<span class="brand-dot">.</span></a><span class="local-badge"><span></span> SOMENTE NESTE COMPUTADOR</span></header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-title"><span>SUAS FATURAS</span><button id="refresh" class="icon-button" aria-label="Atualizar faturas">↻</button></div>
+      <button id="dashboard-show" class="secondary wide">Visão geral de gastos</button>
+      <button id="logout" class="secondary wide" hidden>Sair da conta</button>
+      <button id="open-import" class="primary wide">＋ Importar fatura</button>
+      <button id="open-backups" class="text-button">Cópias de segurança</button>
+      <p class="quiet small">PDF Itaú · até 20 MiB</p>
+      <label class="invoice-order-label">Ordenar por vencimento<select id="invoice-order"><option value="newest">Mais recentes primeiro</option><option value="oldest">Mais antigas primeiro</option></select></label>
+      <nav id="invoice-list" aria-label="Faturas importadas"></nav>
+      <div class="privacy-note"><strong>Seu histórico fica aqui.</strong><p>Dados salvos neste computador. PDFs e senhas não são guardados. Sem backup automático.</p></div>
+    </aside>
+    <section class="content" aria-labelledby="view-title">
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <div class="eyebrow">BIBLIOTECA PESSOAL</div>
+      <div class="view-heading"><div><h1 id="view-title">Um lugar para conferir suas faturas.</h1><p id="view-subtitle" class="quiet">Importe, consulte e confira cada lançamento com sua origem.</p></div><span id="financial-badge" hidden></span></div>
+      <div id="welcome" class="welcome"><div class="welcome-symbol">↗</div><h2>Comece pela sua próxima fatura</h2><p>Selecione um PDF para organizar as compras e visualizar o que precisa de conferência.</p><button id="welcome-import" class="primary">Importar primeiro PDF</button><p class="small quiet">Processamento local · sem envio para serviços externos</p></div>
+      <section id="dashboard" hidden aria-label="Dashboard de compras">
+        <div class="filters dashboard-filters"><label>Fatura<select id="dash-invoice"><option value="">Todas as faturas</option></select></label><label>Competência por vencimento<select id="dash-month"><option value="">Todas as competências</option></select></label><label>Categoria do painel<select id="dash-category"><option value="">Todas as categorias</option></select></label><button id="dash-clear" class="text-button">Limpar painel</button><button id="dash-refresh" class="secondary">Atualizar painel</button></div>
+        <p id="dash-error" class="error" role="alert" hidden></p>
+        <details id="dash-invoice-picker" class="invoice-picker"><summary>Escolher conjunto de faturas <span id="dash-invoice-selection-count" class="quiet small"></span></summary><p class="quiet small">Exclua possíveis repetições da consulta sem apagar documentos. Somente as faturas marcadas entram no conjunto personalizado (até 100).</p><div class="invoice-picker-actions"><button id="dash-select-all-invoices" class="text-button" type="button">Usar todas as faturas</button><button id="dash-select-no-invoices" class="text-button" type="button">Desmarcar todas</button></div><div id="dash-invoice-choices" class="invoice-choices"></div></details>
+        <p id="dash-warning" class="information" hidden></p>
+        <div id="dash-active-filters" class="active-filters" aria-label="Filtros ativos"></div>
+        <div id="dash-metrics" class="metrics"></div>
+        <section class="chart-panel monthly-panel" aria-labelledby="monthly-title"><div class="monthly-heading"><div><div class="eyebrow">ACOMPANHE SEUS GASTOS</div><h2 id="monthly-title">Evolução mensal</h2><p id="dash-period-caption" class="quiet small">Compras por mês do vencimento</p></div><button id="dash-all-months" class="secondary" type="button">Ver todos os meses</button></div><div id="dash-month-chart" class="month-chart" aria-label="Evolução das compras por vencimento"></div><p class="quiet small chart-instruction">Passe o mouse ou use Tab para ver valores. Clique ou pressione Enter para filtrar as compras do mês.</p></section>
+        <div id="dash-highlights" class="spending-highlights" aria-label="Destaques dos gastos"></div>
+        <div class="chart-grid spending-rankings">
+          <section class="chart-panel"><div class="eyebrow">ONDE PESOU MAIS</div><h2>Meses com maiores gastos</h2><p class="quiet small">Compras importadas por mês do vencimento · clique para filtrar</p><div id="dash-month-ranking"></div></section>
+          <section class="chart-panel"><div class="eyebrow">COMPRAS QUE MAIS PESARAM</div><h2>Maiores compras</h2><p id="dash-top-caption" class="quiet small">Até 10 compras da seleção · abra para conferir a origem</p><ol id="dash-top-purchases" class="purchase-ranking"></ol></section>
+        </div>
+        <div class="chart-grid"><section class="chart-panel"><h2>Compras por categoria</h2><p class="quiet small">Participação na seleção · clique para filtrar</p><div id="dash-categories"></div></section><section class="chart-panel"><h2>Por mês do vencimento</h2><p class="quiet small">Cada parcela conta pelo valor do ciclo</p><div id="dash-months"></div></section></div>
+        <section class="records-panel"><div class="panel-heading"><h2>Compras que formam o resumo</h2><span id="dash-record-count" class="quiet small"></span></div><div class="table-wrap"><table><thead><tr><th>Competência</th><th>Descrição</th><th>Categoria</th><th class="number">Valor do ciclo</th><th>Origem</th></tr></thead><tbody id="dash-records"></tbody></table></div><p class="table-foot">Compras brutas não equivalem ao total conciliado da fatura. Pagamentos, créditos, encargos, IOF e projeções ficam separados. Percentuais são arredondados apenas para apresentação.</p></section>
+      </section>
+      <div id="invoice-content" hidden>
+        <div class="metrics" id="metrics"></div>
+        <p id="metadata-note" class="information" hidden></p>
+        <section class="records-panel">
+          <div class="panel-heading"><h2>Lançamentos e origem</h2><span id="row-count" class="quiet small"></span></div>
+          <div class="filters"><label>Visualizar<select id="kind-filter"><option value="PURCHASE">Compras deste ciclo</option><option value="OTHER">Pagamentos e outros movimentos</option><option value="FUTURE">Parcelas futuras · projeção</option><option value="PENDING">Linhas pendentes</option><option value="ALL">Todos os registros</option><option value="ORIGIN">Todas as linhas de origem</option></select></label><label class="search">Buscar descrição<input id="search" type="search" placeholder="Estabelecimento ou trecho da fatura"></label><label>Categoria da lista<select id="category-filter"><option value="">Todas as categorias</option></select></label><label class="check-filter"><input id="review-filter" type="checkbox"> Apenas para revisar</label><button id="clear-filters" class="text-button" type="button">Limpar filtros</button></div>
+          <div class="bulk-bar"><span id="selection-count">Nenhuma compra selecionada</span><label>Categoria em lote<select id="bulk-category"><option value="UNCATEGORIZED">Sem categoria</option></select></label><button id="apply-category" class="secondary" disabled>Aplicar à seleção</button><button id="clear-selection" class="text-button">Limpar seleção</button><button id="manage-categories" class="text-button">Gerenciar categorias</button></div>
+          <div class="table-wrap"><table><thead><tr><th><input id="select-purchases" type="checkbox" aria-label="Selecionar compras visíveis"></th><th>Data</th><th>Descrição / registro</th><th>Categoria manual</th><th class="record-type">Tipo</th><th>Parcela</th><th id="amount-heading" class="number">Valor do ciclo</th><th>Conferência</th><th>Origem</th></tr></thead><tbody id="records"></tbody></table></div>
+          <p id="empty-records" class="empty" hidden>Nenhum registro para estes filtros.</p>
+          <div class="table-foot">Pagamentos e projeções permanecem separados das compras. Conferir uma origem não resolve pendências financeiras.</div>
+        </section>
+        <details class="warnings"><summary id="warnings-title">Avisos da interpretação</summary><ul id="warning-list"></ul></details>
+      </div>
+    </section>
+  </main>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form">
+      <div class="dialog-heading"><div><div class="eyebrow">ADICIONAR AO HISTÓRICO</div><h2 id="import-title">Importar fatura</h2></div><button type="button" id="close-import" class="icon-button" aria-label="Fechar importação">×</button></div>
+      <ol class="import-steps" aria-label="Etapas da importação"><li id="step-file" aria-current="step"><span>01</span> Selecionar</li><li id="step-process"><span>02</span> Processar</li><li><span>03</span> Conferir</li></ol>
+      <p class="quiet">Selecione uma ou várias faturas Itaú. Cada arquivo será processado neste computador, um por vez.</p>
+      <label class="file-box">PDFs Itaú<input id="pdf" aria-label="PDF Itaú" type="file" accept=".pdf,application/pdf" aria-describedby="file-help" multiple required><span id="file-help" class="quiet small">Até 20 PDFs por seleção · 20 MiB por arquivo · originais não serão guardados.</span></label>
+      <label>Senha comum aos PDFs, se houver<input id="password" aria-label="Senha do PDF, se houver" type="password" autocomplete="off" maxlength="256" aria-describedby="password-help" placeholder="Use se os arquivos tiverem a mesma senha"><span id="password-help" class="quiet small">No lote, informe abaixo uma senha individual quando for diferente. Senhas são apagadas após envio e não são guardadas.</span></label>
+      <ul id="import-queue" class="import-queue" aria-label="Arquivos para importar" hidden></ul>
+      <p id="import-progress" class="information" role="status" hidden>Processando neste computador. Aguarde a conclusão.</p>
+      <p id="import-error" class="error" role="alert" hidden></p>
+      <p id="import-summary" class="information" role="status" aria-live="polite" hidden></p>
+      <button id="import-submit" type="submit" class="primary wide">Importar e conferir</button>
+      <button id="import-finish" type="button" class="secondary wide" hidden>Concluir</button>
+      <p class="small quiet privacy-caption">Processamento local. O resultado e a auditoria ficam legíveis no disco, sem backup automático.</p>
+    </form>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <div class="dialog-heading"><div><div class="eyebrow">CONFERÊNCIA DO DOCUMENTO</div><h2 id="review-title">Conferir origem</h2></div><button id="close-review" class="icon-button" aria-label="Fechar revisão">×</button></div>
+    <p id="source-location" class="source-location"></p>
+    <div class="source-label">TRECHO ORIGINAL</div><pre id="source-text" class="source-text"></pre><div id="source-extra"></div>
+    <details class="source-details"><summary>Detalhes da classificação</summary><p id="source-rule" class="quiet small"></p></details>
+    <form id="review-form"><label>Anotação<textarea id="review-note" rows="4" maxlength="2000" placeholder="O que você conferiu neste lançamento?"></textarea></label><label class="check-line"><input id="review-checked" type="checkbox"> Conferi esta linha no documento</label><p id="review-error" class="error" role="alert" hidden></p><button id="save-review" class="primary wide" type="submit">Salvar conferência</button></form>
+    <p class="information small">Conferir esta linha não altera valores, conciliação ou pendências financeiras.</p>
+    <details><summary id="review-history-title">Histórico de conferências</summary><ul id="review-history"></ul></details>
+    <details><summary>Histórico da categoria manual</summary><ul id="category-history"></ul></details>
+  </dialog>
+  <dialog id="categories-dialog" aria-labelledby="categories-title"><div class="dialog-heading"><h2 id="categories-title">Gerenciar categorias</h2><button id="close-categories" class="icon-button" aria-label="Fechar categorias">×</button></div><p class="quiet small">Categorias manuais ficam separadas da interpretação original. Arquivar mantém os vínculos e o histórico.</p><form id="create-category-form"><label>Nova categoria<input id="new-category-name" maxlength="60" required></label><button class="primary" type="submit">Criar categoria</button></form><p id="category-error" class="error" role="alert" hidden></p><div id="category-list"></div></dialog>
+  <dialog id="backups-dialog" aria-labelledby="backups-title" aria-busy="false">
+    <div class="dialog-heading"><div><div class="eyebrow">RECUPERAÇÃO LOCAL</div><h2 id="backups-title">Cópias de segurança</h2></div><button id="close-backups" class="icon-button" aria-label="Fechar cópias de segurança">×</button></div>
+    <p class="information">As cópias contêm dados financeiros legíveis no disco. Ficam somente neste computador, sem PDFs ou senhas. Uma cópia no mesmo disco não protege contra perda desse disco.</p>
+    <p class="quiet small">Criação manual, sem envio externo ou exclusão automática. A restauração usa uma pasta separada e preserva a biblioteca atual.</p>
+    <button id="create-backup" class="primary wide" type="button">Criar cópia local</button>
+    <label>Cópia local<select id="backup-select"><option value="">Selecione uma cópia local</option></select></label>
+    <p id="backup-list-note" class="quiet small"></p>
+    <div class="backup-actions"><button id="refresh-backups" class="text-button" type="button">Atualizar lista</button><button id="validate-backup" class="secondary" type="button" disabled>Validar cópia</button><button id="restore-backup" class="secondary" type="button" disabled>Restaurar em pasta separada</button></div>
+    <p id="backup-progress" class="information" role="status" hidden></p><p id="backup-error" class="error" role="alert" hidden></p><div id="backup-result" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

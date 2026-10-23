@@ -1,0 +1,46 @@
+{
+  "_comment": "GOLDEN SINTETICO generico (synthetic-only). Valores escritos a mao; nao representa nenhuma fatura Itau real nem layout real. Total = compras + estornos (pagamento fora do consumo): 12345 + 5000 - 2000 + 4550 = 19895.",
+  "institution": "ITAU",
+  "dueDate": "2026-02-10",
+  "closingDate": "2026-02-03",
+  "statedTotalCents": 19895,
+  "transactions": [
+    {
+      "institution": "ITAU", "date": "2026-01-05", "description": "LOJA ALFA FICTICIA",
+      "amountCents": 12345, "type": "PURCHASE", "cardLastFour": "1111", "installment": null,
+      "provenance": { "page": 1, "excerpt": "05/01 LOJA ALFA FICTICIA 123,45" },
+      "reviewReasons": [], "requiresReview": false,
+      "rawExtracted": { "date": "05/01", "description": "LOJA ALFA FICTICIA", "amount": "123,45", "installment": null, "card": "1111" }
+    },
+    {
+      "institution": "ITAU", "date": "2026-01-12", "description": "MERCADO BETA FICTICIO",
+      "amountCents": 5000, "type": "PURCHASE", "cardLastFour": "1111", "installment": { "number": 3, "total": 10 },
+      "provenance": { "page": 1, "excerpt": "12/01 MERCADO BETA FICTICIO 03/10 50,00" },
+      "reviewReasons": [], "requiresReview": false,
+      "rawExtracted": { "date": "12/01", "description": "MERCADO BETA FICTICIO", "amount": "50,00", "installment": "03/10", "card": "1111" }
+    },
+    {
+      "institution": "ITAU", "date": "2026-01-15", "description": "ESTORNO LOJA ALFA",
+      "amountCents": -2000, "type": "REFUND", "cardLastFour": "1111", "installment": null,
+      "provenance": { "page": 2, "excerpt": "15/01 ESTORNO LOJA ALFA -20,00" },
+      "reviewReasons": [], "requiresReview": false,
+      "rawExtracted": { "date": "15/01", "description": "ESTORNO LOJA ALFA", "amount": "-20,00", "installment": null, "card": "1111" }
+    },
+    {
+      "institution": "ITAU", "date": "2026-01-20", "description": "PAGAMENTO EFETUADO",
+      "amountCents": -50000, "type": "PAYMENT", "cardLastFour": "1111", "installment": null,
+      "provenance": { "page": 2, "excerpt": "20/01 PAGAMENTO EFETUADO -500,00" },
+      "reviewReasons": [], "requiresReview": false,
+      "rawExtracted": { "date": "20/01", "description": "PAGAMENTO EFETUADO", "amount": "-500,00", "installment": null, "card": "1111" }
+    },
+    {
+      "institution": "ITAU", "date": "2026-01-10", "description": "COMPRA SEM CARTAO IDENTIFICADO",
+      "amountCents": 4550, "type": "PURCHASE", "cardLastFour": null, "installment": null,
+      "provenance": { "page": 2, "excerpt": "10/01 COMPRA SEM CARTAO IDENTIFICADO 45,50" },
+      "reviewReasons": ["CARD_NOT_IDENTIFIED"], "requiresReview": true,
+      "rawExtracted": { "date": "10/01", "description": "COMPRA SEM CARTAO IDENTIFICADO", "amount": "45,50", "installment": null, "card": null }
+    }
+  ],
+  "reconciliation": { "status": "VERIFIED", "statedTotalCents": 19895, "computedTotalCents": 19895, "differenceCents": 0 },
+  "warnings": []
+}
