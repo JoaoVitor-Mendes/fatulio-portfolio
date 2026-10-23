@@ -1,22 +1,26 @@
-# Parser de faturas Itaú
+# Parser Itaú
 
-Este módulo interpreta texto e geometria extraídos por `src/pdf`. A cobertura é sustentada por fixtures sintéticas e cenários investigados no projeto original; não implica suporte universal a layouts Itaú.
+Interpreta o texto e as coordenadas extraídos de faturas para produzir movimentos financeiros, verificações de componentes e uma trilha de auditoria.
 
-## Responsabilidades
+## Organização
 
-- Reconhecer cabeçalhos, seções e âncoras de coluna.
-- Interpretar datas, valores, cartões e movimentos financeiros.
-- Preservar vínculos com página, posição e texto de origem para auditoria.
-- Identificar diferenças, campos incertos e linhas que exigem revisão.
+- `parse.ts`: coordenação da interpretação e construção do resultado.
+- `geometry.ts`, `lines.ts` e `sections.ts`: organização dos elementos por posição, linha e seção.
+- `layout-match.ts`: reconhecimento das condições de layout.
+- `component-checks.ts`: verificação de componentes e subtotais.
+- `audit.ts`: vínculo entre linhas de origem, regras aplicadas e movimentos.
+- `diagnose.ts` e `diagnostics.ts`: diagnóstico estrutural e de cobertura.
 
-`parse.ts` coordena a interpretação. `geometry.ts`, `lines.ts` e `sections.ts` estruturam a entrada. `component-checks.ts` verifica componentes financeiros. `audit.ts` produz a trilha de auditoria; `diagnose.ts` e `diagnostics.ts` apoiam o diagnóstico de cobertura.
+## Regras de interpretação
 
-## Comportamento conservador
+A classificação considera o contexto da seção, o formato do valor e rótulos reconhecidos. Uma palavra no nome de um estabelecimento não transforma uma compra em pagamento ou encargo.
 
-Palavras isoladas em nomes de estabelecimentos não bastam para transformar compras em encargos ou créditos. Movimentos sem identificação suficiente permanecem pendentes. Pagamentos não entram no consumo, parcelas contam pelo valor do ciclo e totais não são ajustados para esconder divergências.
+Normalizações de espaços preservam o texto original na auditoria. Campos inferidos são identificados como sujeitos a revisão. Linhas incompletas ou não reconhecidas permanecem explícitas no resultado.
 
-Normalizações de espaços em PDFs antigos mantêm o texto original na auditoria. Campos inferidos continuam identificados como sujeitos a revisão. Igualdade entre números não comprova completude quando há pendências de interpretação.
+Pagamentos são separados do consumo, parcelas contam pelo valor do ciclo e créditos mantêm seu tipo. A verificação de totais não altera os movimentos para compensar uma diferença.
 
-## Evidência sintética
+## Cobertura e testes
 
-Consulte `tests/itau/`, `tests/unit/` e `tests/fixtures/synthetic/itau-like/` a partir da raiz do repositório. Os PDFs, geradores e valores esperados dessas fixtures são fictícios. Documentos reais e relatórios privados não integram esta apresentação.
+O módulo atende aos layouts investigados; não há garantia de compatibilidade com qualquer fatura Itaú. A cobertura automatizada inclui PDFs sintéticos, texto fragmentado, múltiplas colunas, movimentos internacionais, parcelas futuras e divergências intencionais.
+
+Consulte os [testes do parser](../../../tests/itau), os [contratos financeiros](../../../tests/unit) e a [fixture de layout](../../../tests/fixtures/synthetic/itau-like/README.md).

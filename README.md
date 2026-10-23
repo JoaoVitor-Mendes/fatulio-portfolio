@@ -1,70 +1,64 @@
 # Fatulio
 
-**De faturas em PDF a um histórico de gastos que dá para entender e conferir.**
+Aplicação para organizar faturas de cartão de crédito e acompanhar gastos por mês e categoria. Importa PDFs protegidos por senha, interpreta os lançamentos e mantém uma trilha de auditoria entre cada compra e sua posição no documento.
 
-Projeto de organização e análise de faturas de cartão de crédito, desenvolvido em TypeScript. Reúne importação de PDFs protegidos, interpretação de lançamentos, classificação por categoria e um dashboard com filtros e rastreabilidade até a origem de cada compra.
+[Demo](https://fatulio.jmendesdev.com.br/) · [Arquitetura](docs/arquitetura.md) · [Parser Itaú](src/institutions/itau/README.md)
 
-[Ver demonstração pública](https://fatulio.jmendesdev.com.br/) · [Arquitetura e decisões](docs/arquitetura.md) · [Código do parser](src/institutions/itau) · [Testes](tests)
+## Visão geral
 
-Este repositório é uma apresentação técnica para portfólio: código, testes sintéticos, documentação e screenshots. A avaliação pode ser feita diretamente pelo GitHub, sem instalar ou executar a aplicação. A disponibilidade da demonstração hospedada é independente deste repositório.
+Faturas misturam compras, parcelas, estornos, pagamentos e projeções. O Fatulio separa esses movimentos para permitir a consulta do histórico sem perder a referência ao documento original. Leituras incompletas e divergências de valores permanecem sinalizadas na interface.
 
-## Uma visão do produto
-
-![Dashboard do Fatulio em desktop, com dados inteiramente fictícios](docs/screenshots/dashboard-desktop.png)
+![Dashboard do Fatulio com filtros, evolução mensal e distribuição de gastos](docs/screenshots/dashboard-desktop.png)
 
 <details>
-<summary>Ver a interface no celular</summary>
+<summary>Interface mobile</summary>
 
-<img src="docs/screenshots/dashboard-mobile.png" alt="Dashboard responsivo com dados fictícios em uma tela de 390 pixels" width="390">
+<img src="docs/screenshots/dashboard-mobile.png" alt="Dashboard do Fatulio em uma tela de 390 pixels" width="390">
 
 </details>
 
-As capturas representam a demonstração pública: seis meses e 48 compras inventadas. Os valores e estabelecimentos são fictícios. São registros da interface, não imagens geradas por IA.
+A demo e as capturas usam exclusivamente dados fictícios.
 
-## O problema
+## Funcionalidades
 
-Faturas concentram compras, parcelas, pagamentos, estornos e encargos em um documento pensado para cobrança. Comparar meses e identificar gastos exige separar esses movimentos, preservar a origem e reconhecer quando a leitura está incompleta.
+- Importação de faturas em PDF, com suporte a senha e processamento de vários arquivos.
+- Histórico de compras com categorias, classificação em lote e conferência de lançamentos.
+- Filtros por fatura, mês do vencimento e categoria.
+- Evolução mensal, rankings de gastos e consulta à origem de cada compra.
+- Acesso pessoal autenticado e backup manual da biblioteca.
+- Demonstração pública de consulta, isolada dos dados pessoais.
 
-O Fatulio transforma essa informação em um histórico consultável, com indicadores e avisos explícitos sobre pendências. O processamento usa regras determinísticas; não depende de IA ou envio de documentos a serviços externos.
+## Stack
 
-## Funcionalidades implementadas
+- **Backend:** TypeScript, Node.js, PDF.js e Zod.
+- **Interface:** HTML, CSS e JavaScript, sem framework de frontend.
+- **Persistência:** arquivos JSON, com importações e revisões armazenadas separadamente.
+- **Testes:** Vitest, Playwright e fixtures de PDF sintéticas.
 
-- Importação de PDFs protegidos por senha, incluindo seleção de vários arquivos e tratamento de falhas por documento.
-- Parser voltado aos layouts Itaú investigados, com auditoria de página, posição e regra aplicada.
-- Biblioteca de faturas, conferência de lançamentos e categorias manuais, inclusive em lote.
-- Dashboard por mês do vencimento e categoria, evolução mensal, rankings e detalhe das compras.
-- Autenticação de uso pessoal e cópias de segurança manuais no projeto original.
-- Demonstração pública de consulta com dados sintéticos, separada da biblioteca pessoal.
+## Decisões técnicas
 
-## Escolhas de engenharia
+**Parser separado da extração.** O PDF.js fornece texto e coordenadas; o módulo Itaú interpreta seções, colunas e movimentos. Essa separação permite testar regras de layout sem acoplá-las à leitura do arquivo.
 
-**Valores monetários em centavos inteiros.** Compras, pagamentos e créditos mantêm tipos distintos. Uma parcela conta pelo valor cobrado naquele ciclo.
+**Valores em centavos inteiros.** Pagamentos não contam como consumo, parcelas representam o valor do ciclo e créditos mantêm seu tipo. Os agregados usam `bigint` e verificam limites antes da conversão para `number`.
 
-**Rastreabilidade antes de aproximações.** O parser preserva a origem dos lançamentos. Campos incertos e diferenças de conciliação permanecem visíveis; o sistema não ajusta números para forçar um resultado.
+**Auditoria por lançamento.** Página, posição e regra de interpretação acompanham o resultado. As revisões manuais são registros separados, preservando o conteúdo importado.
 
-**Monólito modular.** Extração, interpretação, domínio financeiro, armazenamento e apresentação têm responsabilidades separadas, reutilizadas entre CLI e interface web.
+**Persistência adequada ao uso individual.** Arquivos JSON reduzem a infraestrutura necessária. Essa escolha atende ao escopo pessoal; concorrência entre usuários e consultas em grande volume exigiriam reavaliar o armazenamento.
 
-**Validação nas fronteiras.** Schemas Zod validam estruturas de entrada e persistência. Testes cobrem regras financeiras, PDFs sintéticos, serviços, HTTP e navegação.
+## Organização do código
 
-## Tecnologias
+- [`src/pdf`](src/pdf): extração de texto e geometria, desbloqueio e limites de leitura.
+- [`src/institutions/itau`](src/institutions/itau): reconhecimento de layout, interpretação e auditoria.
+- [`src/local`](src/local): importação, biblioteca, servidor HTTP e interface web.
+- [`src/analytics`](src/analytics): filtros e agregação dos indicadores.
+- [`src/categories`](src/categories): categorias e histórico de classificações.
+- [`src/auth`](src/auth) e [`src/backup`](src/backup): autenticação e cópias de segurança.
+- [`tests`](tests): regras financeiras, contratos HTTP, fixtures e fluxos no navegador.
 
-TypeScript, Node.js, PDF.js (`pdfjs-dist`), Zod, HTML, CSS e JavaScript no navegador. Vitest para testes automatizados, Playwright para testes da interface e pnpm para dependências. A biblioteca de faturas usa arquivos JSON; não há banco de dados nesta versão.
+## Escopo
 
-## Por onde começar a leitura
+O Fatulio é um projeto de uso pessoal, com demonstração pública. Este repositório reúne o código e a documentação técnica; a infraestrutura da aplicação hospedada é mantida separadamente.
 
-- [Extração de PDF](src/pdf/extract.ts): leitura e desbloqueio, cancelamento e limites de processamento.
-- [Parser Itaú](src/institutions/itau/parse.ts): identificação e interpretação dos componentes da fatura.
-- [Biblioteca](src/local/library.ts): armazenamento e acesso aos documentos processados.
-- [Indicadores](src/analytics/dashboard.ts): agregação de compras e filtros do dashboard.
-- [Demonstração sintética](src/local/demo-seed.ts): construção explícita dos dados fictícios.
-- [Fixtures sintéticas](tests/fixtures/synthetic/README.md): PDFs de teste, geradores e valores esperados.
+O parser atende aos layouts Itaú investigados. Não há suporte geral a outros bancos, OCR ou cadastro multiusuário. Indicadores de compras não equivalem ao total conciliado da fatura quando existem encargos, créditos ou pendências de leitura.
 
-## Escopo e limites
-
-O projeto chegou ao MVP de uso pessoal e demonstração pública. Não oferece cadastro público ou operação SaaS multiusuário. O parser cobre os cenários e layouts investigados; não há garantia de compatibilidade com qualquer fatura Itaú ou outros bancos. OCR não faz parte desta entrega.
-
-Os indicadores de compras não equivalem automaticamente ao total conciliado da fatura. Avisos de leitura parcial, metadados a conferir e diferenças fazem parte do comportamento do produto.
-
-Esta é uma cópia de apresentação com histórico Git independente. Não distribui infraestrutura de produção, dados pessoais, configurações de acesso ou procedimentos operacionais. Os arquivos de dependências e de testes foram mantidos para contextualizar o código; instalação, execução e deploy não são requisitos desta entrega.
-
-[Privacidade e origem dos arquivos](docs/privacidade.md) · [Preparação e verificações](docs/preparacao.md)
+Consulte os detalhes de [arquitetura](docs/arquitetura.md) e [tratamento de dados](docs/privacidade.md).

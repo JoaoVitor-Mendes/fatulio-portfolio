@@ -1,36 +1,53 @@
-# Arquitetura e decisões técnicas
+# Arquitetura
 
-O Fatulio é um monólito modular em TypeScript. A CLI e a aplicação web reutilizam a extração, o parser, os schemas e as regras financeiras. O frontend usa HTML, CSS e JavaScript, servido pelo próprio Node.js.
+O Fatulio é um monólito modular em TypeScript. CLI e aplicação web compartilham extração de PDF, interpretação financeira e validação. O servidor Node.js também entrega os arquivos estáticos da interface.
 
-## Fluxo de informação
+## Processamento de uma fatura
 
-1. O usuário seleciona um PDF e fornece a senha quando necessária.
-2. `src/pdf` extrai texto e posições dos elementos com PDF.js.
-3. `src/institutions/itau` reconhece seções e movimentos, registra origem e sinaliza ambiguidades.
-4. `src/schemas` valida a representação financeira; `src/money` interpreta valores monetários em unidades inteiras.
-5. `src/local` mantém bundles de importação e auditoria em uma biblioteca JSON.
-6. `src/categories` registra classificações e `src/analytics` calcula indicadores.
-7. `src/local/web` apresenta histórico, conferência e dashboard no navegador.
+1. A importação recebe o PDF e, quando necessária, a senha para desbloqueio.
+2. O PDF.js extrai texto e coordenadas dos elementos de cada página.
+3. O parser Itaú identifica seções e colunas, interpreta movimentos e registra linhas pendentes.
+4. Schemas Zod validam o relatório financeiro e a auditoria.
+5. A biblioteca armazena o resultado processado, identificado pelo hash do PDF.
+6. Categorias e revisões são associadas aos lançamentos sem substituir o resultado da importação.
+7. O dashboard consulta essa biblioteca e calcula os indicadores sobre as compras selecionadas.
 
-## Fronteiras relevantes
+## Extração e interpretação
 
-O parser específico da instituição fica separado do extrator genérico. A auditoria preserva a relação entre o resultado e o documento de origem. A revisão manual registra anotações sem reescrever silenciosamente o resultado financeiro extraído.
+[`src/pdf`](../src/pdf) lida com a estrutura do arquivo: desbloqueio, leitura, cancelamento e limites de processamento. [`src/institutions/itau`](../src/institutions/itau) concentra o conhecimento do layout bancário.
 
-`src/auth` implementa credenciais e sessões de acesso pessoal. `src/backup` implementa pacotes de backup e sua validação. A cópia pública contém o código desses módulos, sem credenciais, sessões ou bibliotecas reais.
+A posição do texto importa porque uma página pode conter colunas independentes. A ordenação visual e as âncoras de seção ajudam a distinguir lançamentos de resumos, limites e projeções. Linhas ambíguas permanecem pendentes em vez de serem descartadas.
 
-`src/local/demo-seed.ts` produz seis faturas fictícias, com oito compras por mês. `src/local/demo.ts` serve a consulta pública desse conjunto. O dataset da demonstração é distinto da biblioteca pessoal; a interface pública não oferece importação ou edição.
+As regras são determinísticas. Um novo layout exige exemplos representativos e testes; nomes de estabelecimentos ou palavras isoladas não bastam para classificar um movimento financeiro.
 
-## Regras do domínio
+## Domínio financeiro
 
-- Somar valores em centavos inteiros e verificar limites numéricos.
-- Distinguir compras, pagamentos, créditos e encargos.
-- Contabilizar parcelas pelo valor do ciclo.
-- Não eliminar compras por coincidência de data, descrição e valor.
-- Não deduzir o responsável pelo cartão a partir de seu tipo físico ou virtual.
-- Expor pendências de interpretação e conciliação em vez de inventar dados.
+[`src/money`](../src/money) interpreta valores em centavos inteiros. [`src/schemas`](../src/schemas) define os contratos dos movimentos e documentos. [`src/analytics`](../src/analytics) usa a mesma seleção de compras para calcular contagens, rankings e distribuições, com somas em `bigint` e validação do intervalo numérico.
 
-## Evidências no código
+As regras distinguem consumo de pagamento, crédito e projeção. Uma compra parcelada contribui com o valor cobrado no ciclo. O mês do dashboard é o mês do vencimento da fatura, não necessariamente o mês em que a compra ocorreu.
 
-`tests/money`, `tests/itau` e `tests/unit` exercitam interpretação e regras financeiras. `tests/local`, `tests/categories` e `tests/analytics` cobrem biblioteca, classificação e indicadores. `tests/auth`, `tests/backup` e `tests/runtime` registram contratos dos serviços e do runtime. `tests/e2e` cobre fluxos no navegador e responsividade.
+A conciliação compara os componentes interpretados com os totais do documento. Diferenças e componentes desconhecidos impedem uma conclusão de completude, mesmo quando parte dos valores coincide.
 
-Os testes foram preservados como evidência técnica. Resultados históricos do original não são apresentados como uma nova execução nesta cópia; consulte as verificações realizadas em [preparação](preparacao.md).
+## Persistência
+
+[`InvoiceLibrary`](../src/local/library.ts) armazena bundles de relatório e auditoria em JSON. O hash dos bytes do PDF identifica a importação e permite reconhecer o mesmo arquivo sem eliminar compras distintas por coincidência de data, descrição e valor.
+
+A publicação de um bundle usa um diretório temporário seguido de `rename`. Revisões ficam em eventos separados. Validações de schema, integridade e referências são aplicadas na leitura dos registros.
+
+Essa abordagem reduz dependências operacionais para uma biblioteca pessoal. Não oferece os recursos de consulta, transação e concorrência de um banco de dados. Expansão para múltiplos usuários exigiria revisar essa escolha e o modelo de isolamento.
+
+## Interface e acesso
+
+[`src/local/web`](../src/local/web) contém a interface em HTML, CSS e JavaScript. O servidor expõe as operações de importação, consulta, classificação e backup. A autenticação pessoal usa credenciais derivadas com `scrypt` e sessões controladas no servidor.
+
+A demonstração pública tem um servidor de consulta próprio e um conjunto sintético gerado por [`demo-seed.ts`](../src/local/demo-seed.ts). Ela não expõe importação, classificação ou restauração da biblioteca pessoal.
+
+## Estratégia de testes
+
+- **Regras financeiras:** interpretação de valores, parcelas, tipos de movimento e conciliação.
+- **Parser:** layouts, coordenadas, texto fragmentado, linhas ambíguas e auditoria.
+- **Fixtures:** PDFs gerados a partir de dados fictícios, referências independentes do parser e hashes de reprodução.
+- **Serviços e HTTP:** biblioteca, categorias, indicadores, autenticação, backup e validação de entradas.
+- **Navegador:** importação, histórico, filtros, responsividade e demonstração pública.
+
+As suítes ficam em [`tests`](../tests), com testes adicionais de schemas em [`src/schemas`](../src/schemas). Os testes de interface usam bibliotecas sintéticas temporárias.

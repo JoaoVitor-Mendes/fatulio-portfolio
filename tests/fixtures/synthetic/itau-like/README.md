@@ -1,42 +1,44 @@
-# Fixture sintética itau-like (FAT-005)
+# Fixture de layout Itaú
 
-**synthetic-only. 100% sintético. Estruturalmente equivalente a hipóteses; hipóteses documentadas
-(`expected.json` > `hypotheses` e abaixo); não comprova compatibilidade com faturas reais.**
-O layout **NÃO representa suporte ao Itaú real**: nomes, estabelecimentos, datas e valores são inventados
-(`LOJA EXEMPLO 01` etc.) e nenhum dado vem de fatura de pessoa real.
+Conjunto 100% sintético para testar interpretação de um documento com múltiplas páginas, colunas e componentes financeiros. A fixture não comprova compatibilidade com faturas reais; os cenários e suas hipóteses estão definidos em `data.mjs` e `expected.json`.
 
-- `itau-like-invoice.pdf`: PDF de 4 páginas protegido por senha (AES-128, handler padrão R4), texto em
-  Courier/WinAnsi com posições absolutas (x/y).
-- Senha **exclusivamente fictícia de teste**, diferente da fixture `../`: `senha-ficticia-itau-like-02`.
-- `expected.json`: referência **manual**, escrita em `data.mjs`; nunca produzida por parser.
-- `data.mjs` (dados e layout), `build.mjs`, `pdf-crypto.mjs` (lógica copiada de `../build.mjs`, que não
-  foi alterado), `generate.mjs`: gerador determinístico (só `node:crypto`; não importa pdfjs nem `src/`).
-  Regerar: `node tests/fixtures/synthetic/itau-like/generate.mjs`.
-- `.gitattributes`: `-text` para os hashes não mudarem com conversão de fim de linha.
-- Metadados: Keywords `synthetic-only`.
+## Arquivos
 
-## Estrutura por página (hipóteses)
+- `itau-like-invoice.pdf`: PDF de quatro páginas, protegido com AES-128 e security handler R4.
+- `data.mjs`: conteúdo, posições e resultados esperados.
+- `build.mjs` e `pdf-crypto.mjs`: construção determinística do documento.
+- `generate.mjs`: geração do PDF e da referência JSON.
+- `expected.json`: referência independente do parser.
+- `SHA256SUMS`: hashes dos arquivos gerados.
 
-1. Resumo da fatura em um bloco à direita (x=365–590).
-2. Pagamentos no bloco esquerdo, seguidos por compras à esquerda; compras independentes na coluna direita com
-   coordenadas y sobrepostas. Uma linha **incompleta** e uma **não reconhecida** permanecem pendentes.
-3. Continuação de compras; lançamentos internacionais em bloco separado na coluna direita; totais e início das
-   parcelas futuras.
-4. Continuação de parcelas futuras, resumo da projeção, limites e encargos (juros, mora, multa).
+Senha pública de teste: `senha-ficticia-itau-like-02`.
 
-## Totais: o que bate e o que NÃO bate
+## Layout
 
-Batem (VERIFIED): total dos pagamentos, saldo financiado, total transações inter., total lançamentos inter.,
-total dos lançamentos atuais (2.396,36), parcelas futuras (1.750,00), limites e encargos (10,97).
-**Não bate de propósito (DIFFERENCE):** *Total desta fatura* impresso 2.608,33 vs. computado 2.607,33
-(saldo financiado + lançamentos atuais + encargos): diferença de -100 centavos, sem explicação. A linha incompleta
-e a não reconhecida ficam fora dos totais. Todas as linhas de lançamento ficam sem cartão (``cardLastFour`` nulo): **cartão está fora do escopo do fluxo Itaú (Emenda 1 do ADR-003)**, então a ausência não gera ``CARD_NOT_IDENTIFIED`` nem ``requiresReview``. Só o ajuste ``UNKNOWN`` exige revisão (``UNKNOWN_TYPE``); a linha incompleta e a não reconhecida são pendências de extração.
+1. Resumo da fatura no bloco direito.
+2. Pagamentos e compras no bloco esquerdo; compras independentes na coluna direita, com coordenadas verticais sobrepostas. Inclui uma linha incompleta e outra não reconhecida.
+3. Continuação das compras, movimentos internacionais, totais e início das parcelas futuras.
+4. Parcelas futuras, projeção, limites de crédito e encargos.
 
-## SHA-256 (também em `SHA256SUMS`)
+## Verificações financeiras
 
+Os componentes esperados incluem lançamentos atuais de R$ 2.396,36, parcelas futuras de R$ 1.750,00 e encargos de R$ 10,97.
+
+O total impresso de R$ 2.608,33 diverge intencionalmente do valor calculado de R$ 2.607,33. O teste deve preservar essa diferença de 100 centavos, sem ajustar os movimentos. Linhas incompletas ou não reconhecidas permanecem pendentes e fora dos totais.
+
+A identificação do cartão está fora do escopo do fluxo Itaú nesta fixture: `cardLastFour` permanece nulo e sua ausência, isoladamente, não exige revisão. O movimento `UNKNOWN` exige revisão por `UNKNOWN_TYPE`.
+
+## Reprodução
+
+Na raiz do repositório:
+
+```sh
+node tests/fixtures/synthetic/itau-like/generate.mjs
 ```
+
+```text
 a1593711953d8aee3e388b37003b584af0881fd3b5abda1343b20f73bc8fa9d1  itau-like-invoice.pdf
 7ccfbbdb57932ec81cde02ae4a40e59e28a8aeb766b9e7121161c228cfaf4bd3  expected.json
 ```
 
-Se o gerador mudar, regere e atualize este bloco; o teste compara os hashes com `SHA256SUMS` e com este arquivo.
+Os testes conferem os hashes e a reprodução byte a byte. O gerador usa criptografia determinística apenas para os dados sintéticos de teste.

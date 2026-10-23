@@ -1,29 +1,23 @@
-# Privacidade e origem dos arquivos
+# Tratamento de dados
 
-Esta apresentação foi preparada em 22/10/2026 por seleção explícita de arquivos do projeto Fatulio, sem copiar seu diretório `.git` ou o histórico anterior.
+## Processamento
 
-## Conteúdo incluído
+O PDF é processado no ambiente em que a aplicação está executando. O fluxo de importação não envia o documento a serviços externos e não persiste o PDF ou sua senha na biblioteca.
 
-- Código em `src/`, testes em `tests/` e fixtures identificadas como sintéticas.
-- Manifesto e lockfile de dependências, configurações de TypeScript e dos testes.
-- `scripts/package-runtime.ts`, referenciado pelos testes preservados.
-- Duas capturas existentes da demonstração pública, inspecionadas visualmente antes da inclusão.
-- Documentação própria para a apresentação pública.
+A biblioteca contém os dados financeiros extraídos, a auditoria de origem e os registros de classificação e revisão. Embora o PDF não seja retido, esses registros podem conter descrições e valores sensíveis e devem receber o mesmo cuidado de acesso.
 
-As senhas nas fixtures e nos testes são constantes fictícias e públicas. Não permitem acesso ao ambiente pessoal.
+## Demonstração pública
 
-## Conteúdo excluído
+A demo utiliza seis faturas e 48 compras geradas a partir de dados fictícios. O servidor de demonstração consulta esse conjunto e não oferece acesso à biblioteca pessoal. As screenshots deste repositório são dessa demonstração.
 
-Faturas reais, biblioteca privada, resultados de processamento, backups, ambientes locais, chaves, credenciais, dependências instaladas, arquivos gerados, diretório de deploy e registros internos de operação não fazem parte da seleção. A documentação histórica e as configurações de agentes do original também não foram copiadas.
+O endereço da área pessoal é representado por `example.invalid` nesta versão do código. A configuração da infraestrutura hospedada é mantida separadamente.
 
-O endereço da área pessoal foi substituído por `https://example.invalid/area-pessoal/` no HTML da demo, na constante de redirecionamento do servidor e na expectativa do teste correspondente. O domínio `.invalid` é um marcador sem destino utilizável. As demais fontes e testes foram preservados; o README técnico do parser foi reescrito e o `.gitignore` foi reforçado para esta apresentação.
+## Dados de teste
 
-## Screenshots
+Os PDFs em [`tests/fixtures/synthetic`](../tests/fixtures/synthetic) são gerados por código e incluem senhas públicas de teste. Os geradores usam valores esperados definidos independentemente do parser, permitindo verificar extração e interpretação sem documentos pessoais.
 
-`dashboard-desktop.png` e `dashboard-mobile.png` são cópias das capturas `fat033-public-1440.png` e `fat033-public-390.png` da demonstração sintética. Mostram estabelecimentos inventados e os mesmos totais do conjunto de seis meses produzido pelo gerador público. Nenhuma captura da biblioteca pessoal foi incluída.
+O `.gitignore` exclui ambientes, credenciais, biblioteca local, backups e saídas financeiras. PDFs são ignorados por padrão, com exceção das fixtures sintéticas de teste.
 
-## Manutenção
+## Armazenamento e backup
 
-Atualizações devem repetir a seleção e revisão, sem copiar a pasta inteira do projeto pessoal. O `.gitignore` é proteção adicional: ele não substitui a revisão nem apaga informações já commitadas.
-
-O [manifesto de integridade](integridade.json) registra SHA-256 dos arquivos importados, com nomes relativos da apresentação, sem caminhos locais ou metadados de produção.
+Os registros financeiros em JSON e os pacotes de backup local são legíveis por quem tem acesso aos arquivos. Autenticação da interface não equivale a criptografia desses dados no disco. Uma cópia mantida no mesmo disco também não protege contra a perda desse disco.
