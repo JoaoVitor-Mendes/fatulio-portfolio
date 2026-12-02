@@ -78,9 +78,9 @@ describe("preparação de produção", () => {
     running = await startLocalServer({ ...await productionConfig(env()), port: 0 });
     const loginPage = await call("/login");
     expect(loginPage.status).toBe(200);
-    expect(loginPage.body).toContain("terminal SSH da VPS");
+    expect(loginPage.body).toContain("Código de recuperação");
     expect(loginPage.body).toContain("ÁREA PESSOAL · ACESSO RESTRITO");
-    expect(loginPage.body).not.toMatch(/pnpm auth:reset|terminal deste computador|SOMENTE NESTE COMPUTADOR/);
+    expect(loginPage.body).not.toMatch(/pnpm auth:reset|terminal SSH|terminal deste computador|SOMENTE NESTE COMPUTADOR/);
     expect((await call("/api/invoices")).status).toBe(401);
     const health = await call("/health/ready");
     expect(health.status).toBe(200); expect(health.body).toBe('{"ready":true}');

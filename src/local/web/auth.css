@@ -14,7 +14,9 @@ input { padding: 10px 12px; }
 button { margin-top: 16px; background: #226448; color: white; font-weight: 650; cursor: pointer; }
 button:disabled { opacity: .65; cursor: wait; }
 :focus-visible { outline: 3px solid #69a884; outline-offset: 3px; }
-#login-error { padding: 10px; background: #fff4e4; color: #805418; border-radius: 6px; }
+#login-error, #recovery-error { padding: 10px; background: #fff4e4; color: #805418; border-radius: 6px; }
+.text-button { background: transparent; color: #226448; border: 0; text-align: left; margin: 0; padding: 0; min-height: 44px; }
+#recovery-success { color: #226448; }
 .recovery { font-size: 12px; border-top: 1px solid #dde6dd; padding-top: 18px; margin-top: 24px; }
 code { overflow-wrap: anywhere; }
 @media (max-width: 480px) { .login-card { padding: 24px; } body { padding: 16px; } }

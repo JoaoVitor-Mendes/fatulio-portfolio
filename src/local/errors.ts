@@ -13,6 +13,8 @@ const messages = {
   BACKUP_LIMIT: "A cópia excede os limites locais de tamanho ou quantidade.",
   AUTH_CONFIG: "Configuração de acesso indisponível ou inválida. Confira a credencial pelo terminal local.",
   UNAUTHORIZED: "Senha incorreta ou sessão encerrada. Entre novamente.",
+  RECOVERY_INVALID: "Código de recuperação inválido ou já utilizado.",
+  PASSWORD_CONFIRMATION_FAILED: "Senha atual incorreta. Confira a senha e tente novamente.",
   LOGIN_LIMIT: "Limite de tentativas atingido ou entrada em andamento. Aguarde até 15 minutos e tente novamente.",
   AUTH_TOO_LARGE: "A requisição de acesso excede o limite de 4 KiB.",
 } as const;

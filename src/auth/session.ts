@@ -4,7 +4,7 @@ import { LocalError } from "../local/errors.js";
 
 export const IDLE_MS = 30 * 60_000, ABSOLUTE_MS = 8 * 60 * 60_000;
 export const LOGIN_WINDOW_MS = 15 * 60_000, LOGIN_LIMIT = 5;
-type Session = { created: number; seen: number; revision: string };
+type Session = { created: number; seen: number; revision: string; confirmationAttempts: number[]; confirming: boolean };
 
 export class LocalAuth {
   readonly directory: string;
@@ -30,6 +30,21 @@ export class LocalAuth {
     this.loggingIn = true;
   }
   releaseAttempt(): void { this.loggingIn = false; }
+  reserveCodeGeneration(token: string): void {
+    const session = this.sessions.get(token);
+    if (!session) throw new LocalError("UNAUTHORIZED");
+    const now = this.now();
+    session.confirmationAttempts = session.confirmationAttempts.filter(time => now - time < LOGIN_WINDOW_MS);
+    if (session.confirming || session.confirmationAttempts.length >= LOGIN_LIMIT) throw new LocalError("LOGIN_LIMIT");
+    session.confirmationAttempts.push(now);
+    session.confirming = true;
+  }
+  releaseCodeGeneration(token: string, succeeded: boolean): void {
+    const session = this.sessions.get(token);
+    if (!session) return;
+    session.confirming = false;
+    if (succeeded) session.confirmationAttempts = [];
+  }
   async login(password: string): Promise<string> {
     const credential = await this.credential();
     if (!await verifyPassword(credential, password)) throw new LocalError("UNAUTHORIZED");
@@ -39,7 +54,7 @@ export class LocalAuth {
     this.prune(now);
     if (this.sessions.size >= 8) this.sessions.delete(this.sessions.keys().next().value!);
     const token = randomBytes(32).toString("hex");
-    this.sessions.set(token, { created: now, seen: now, revision: credential.revision });
+    this.sessions.set(token, { created: now, seen: now, revision: credential.revision, confirmationAttempts: [], confirming: false });
     return token;
   }
   private prune(now: number): void {

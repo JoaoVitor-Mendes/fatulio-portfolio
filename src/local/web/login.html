@@ -17,7 +17,23 @@
       <p id="login-error" role="alert" hidden></p>
       <button id="login-submit" type="submit">Entrar</button>
     </form>
-    <p class="recovery">Esqueceu a senha? No terminal deste computador, execute <code>pnpm auth:reset</code>. A recuperação encerra os acessos anteriores.</p>
+    <section class="recovery">
+      <button id="open-recovery" class="text-button" type="button" aria-expanded="false" aria-controls="recovery-form">Esqueceu a senha?</button>
+      <form id="recovery-form" hidden>
+        <h2>Recuperar acesso</h2>
+        <p>Use o código que você guardou em <strong>Segurança da conta</strong>. A nova senha encerra os acessos anteriores e o código só pode ser usado uma vez.</p>
+        <label for="recovery-code">Código de recuperação</label>
+        <input id="recovery-code" autocomplete="off" spellcheck="false" maxlength="80" required>
+        <label for="recovery-password">Nova senha</label>
+        <input id="recovery-password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+        <label for="recovery-confirm">Confirme a nova senha</label>
+        <input id="recovery-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+        <p id="recovery-error" role="alert" hidden></p>
+        <button id="recovery-submit" type="submit">Redefinir senha</button>
+        <p>Não guardou um código? Se ainda consegue entrar, gere um em Segurança da conta. Sem a senha e sem o código, será necessário recuperar o acesso com o administrador.</p>
+      </form>
+      <p id="recovery-success" role="status" hidden>Senha redefinida. Entre com a nova senha e gere outro código em Segurança da conta.</p>
+    </section>
   </main>
 </body>
 </html>

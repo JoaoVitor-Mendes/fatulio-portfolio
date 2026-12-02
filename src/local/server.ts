@@ -11,7 +11,7 @@ import { importInvoice, publicError } from "./import.js";
 import { CategoryRepository } from "../categories/repository.js";
 import { buildDashboard, dashboardFiltersSchema } from "../analytics/dashboard.js";
 import { LocalAuth } from "../auth/session.js";
-import { passwordSchema } from "../auth/credentials.js";
+import { generateRecoveryCode, passwordSchema, recoverPassword, recoveryCodeSchema } from "../auth/credentials.js";
 
 export const MAX_REQUEST_BYTES = 28 * 1024 * 1024;
 const uploadSchema = z.strictObject({ pdf: z.string().min(4), password: z.string().max(256).optional() });
@@ -104,11 +104,18 @@ export async function startLocalServer(options: { root: string; port?: number; r
         const type = path === "/login" ? "text/html" : path.endsWith(".css") ? "text/css" : "text/javascript";
         let content: Buffer | string = await readFile(new URL(`./web/${file}`, import.meta.url));
         if (path === "/login" && options.production) content = content.toString("utf8")
-          .replaceAll("SOMENTE NESTE COMPUTADOR", "ÁREA PESSOAL · ACESSO RESTRITO")
-          .replace("No terminal deste computador, execute <code>pnpm auth:reset</code>.", "A recuperação é feita pelo titular no terminal SSH da VPS.");
+          .replaceAll("SOMENTE NESTE COMPUTADOR", "ÁREA PESSOAL · ACESSO RESTRITO");
         response.writeHead(200, { "Content-Type": `${type}; charset=utf-8` }); response.end(content); return;
       }
       if (request.method === "POST" && request.headers.origin !== origin) throw new LocalError("FORBIDDEN");
+      if (auth && request.method === "POST" && path === "/api/auth/recover") {
+        const parsed = z.strictObject({ code: recoveryCodeSchema, password: passwordSchema }).safeParse(await body(request, 4096, "AUTH_TOO_LARGE"));
+        if (!parsed.success) throw new LocalError("INVALID_INPUT");
+        await recoverPassword(auth.directory, parsed.data.code, parsed.data.password);
+        auth.clear(); setCookie("", 0);
+        json(response, 200, { ok: true });
+        return;
+      }
       if (auth && request.method === "POST" && path === "/api/auth/login") {
         auth.reserveAttempt();
         try {
@@ -131,6 +138,18 @@ export async function startLocalServer(options: { root: string; port?: number; r
         }
       }
       const asset = assets.get(path);
+      if (auth && request.method === "POST" && path === "/api/auth/recovery-code") {
+        const parsed = z.strictObject({ password: passwordSchema }).safeParse(await body(request, 4096, "AUTH_TOO_LARGE"));
+        if (!parsed.success) throw new LocalError("INVALID_INPUT");
+        auth.reserveCodeGeneration(token);
+        let succeeded = false;
+        try {
+          const code = await generateRecoveryCode(auth.directory, parsed.data.password);
+          succeeded = true;
+          json(response, 200, { code });
+        } finally { auth.releaseCodeGeneration(token, succeeded); }
+        return;
+      }
       if (request.method === "GET" && asset) {
         if (path === "/" && !auth) setCookie(session);
         let content: Buffer | string = await readFile(new URL(`./web/${asset.file}`, import.meta.url));

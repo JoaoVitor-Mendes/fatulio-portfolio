@@ -26,6 +26,7 @@ A demo e as capturas usam exclusivamente dados fictícios.
 - Filtros por fatura, mês do vencimento e categoria.
 - Evolução mensal, rankings de gastos e consulta à origem de cada compra.
 - Acesso pessoal autenticado e backup manual da biblioteca.
+- Recuperação de senha pelo navegador com código pessoal de uso único.
 - Demonstração pública de consulta, isolada dos dados pessoais.
 
 ## Stack
@@ -62,3 +63,5 @@ O Fatulio é um projeto de uso pessoal, com demonstração pública. Este reposi
 O parser atende aos layouts Itaú investigados. Não há suporte geral a outros bancos, OCR ou cadastro multiusuário. Indicadores de compras não equivalem ao total conciliado da fatura quando existem encargos, créditos ou pendências de leitura.
 
 Consulte os detalhes de [arquitetura](docs/arquitetura.md) e [tratamento de dados](docs/privacidade.md).
+
+Para preparar e usar o código pessoal, consulte [recuperação de acesso](docs/recuperacao-acesso.md).

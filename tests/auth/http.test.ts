@@ -55,7 +55,7 @@ describe("fronteira HTTP autenticada", () => {
     expect(publicPage.status).toBe(200); expect(publicPage.headers.has("set-cookie")).toBe(false);
     const loginPage = await publicPage.text();
     expect(loginPage).toContain("Sua senha");
-    expect(loginPage).toContain("pnpm auth:reset");
+    expect(loginPage).toContain("Código de recuperação");
     expect(loginPage).toContain("SOMENTE NESTE COMPUTADOR");
     expect(loginPage).not.toContain("terminal SSH da VPS");
     const cookie = await login();
