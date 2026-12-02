@@ -12,6 +12,7 @@
       <div class="sidebar-title"><span>SUAS FATURAS</span><button id="refresh" class="icon-button" aria-label="Atualizar faturas">↻</button></div>
       <button id="dashboard-show" class="secondary wide">Visão geral de gastos</button>
       <button id="logout" class="secondary wide" hidden>Sair da conta</button>
+      <button id="open-account-security" class="text-button" type="button" hidden>Segurança da conta</button>
       <button id="open-import" class="primary wide">＋ Importar fatura</button>
       <button id="open-backups" class="text-button">Cópias de segurança</button>
       <p class="quiet small">PDF Itaú · até 20 MiB</p>
@@ -91,6 +92,17 @@
     <p id="backup-list-note" class="quiet small"></p>
     <div class="backup-actions"><button id="refresh-backups" class="text-button" type="button">Atualizar lista</button><button id="validate-backup" class="secondary" type="button" disabled>Validar cópia</button><button id="restore-backup" class="secondary" type="button" disabled>Restaurar em pasta separada</button></div>
     <p id="backup-progress" class="information" role="status" hidden></p><p id="backup-error" class="error" role="alert" hidden></p><div id="backup-result" aria-live="polite"></div>
+  </dialog>
+  <dialog id="account-security" aria-labelledby="account-security-title">
+    <div class="dialog-heading"><h2 id="account-security-title">Segurança da conta</h2><button id="close-account-security" class="icon-button" aria-label="Fechar segurança da conta">×</button></div>
+    <p>Gere e guarde um código para redefinir sua senha pela tela de login. Cada código é de uso único. Gerar outro invalida o anterior.</p>
+    <form id="generate-recovery-form">
+      <label for="account-password">Confirme sua senha atual</label>
+      <input id="account-password" type="password" autocomplete="current-password" minlength="12" maxlength="256" required>
+      <button id="generate-recovery-submit" class="primary" type="submit">Gerar código de recuperação</button>
+    </form>
+    <p id="account-security-error" class="error" role="alert" hidden></p>
+    <div id="account-code-result" hidden><p>Guarde este código no seu gerenciador de senhas. Ele será exibido somente agora.</p><label for="account-code">Seu código de recuperação</label><textarea id="account-code" rows="3" readonly autocomplete="off" spellcheck="false"></textarea></div>
   </dialog>
 </body>
 </html>

@@ -291,7 +291,30 @@ $("logout").addEventListener("click", async () => {
   catch (error) { notice(controller.signal.aborted ? "A saída excedeu 15 segundos. A sessão pode ter sido encerrada; tente sair novamente." : error.message, true); }
   finally { clearTimeout(timer); $("logout").disabled = false; }
 });
-api("/api/auth/status").then(status => { $("logout").hidden = !status.enabled; }).catch(error => notice(error.message, true));
+api("/api/auth/status").then(status => { $("logout").hidden = !status.enabled; $("open-account-security").hidden = !status.enabled; }).catch(error => notice(error.message, true));
+const accountDialog = $("account-security");
+function clearAccountSecrets() {
+  $("account-password").value = ""; $("account-code").value = ""; $("account-code-result").hidden = true;
+}
+$("open-account-security").addEventListener("click", () => {
+  clearAccountSecrets(); $("account-security-error").hidden = true; accountDialog.showModal();
+});
+$("close-account-security").addEventListener("click", () => accountDialog.close());
+accountDialog.addEventListener("close", clearAccountSecrets);
+$("generate-recovery-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("generate-recovery-submit"); if (button.disabled) return;
+  button.disabled = true; $("account-security-error").hidden = true;
+  const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 15_000);
+  const currentPassword = $("account-password").value; clearAccountSecrets();
+  try {
+    const result = await api("/api/auth/recovery-code", { password: currentPassword }, { signal: controller.signal });
+    if (accountDialog.open) { $("account-code").value = result.code; $("account-code-result").hidden = false; $("account-code").focus(); }
+  } catch (error) {
+    $("account-security-error").textContent = controller.signal.aborted ? "Não foi possível confirmar a geração. Gere outro código e guarde o novo resultado." : error.message;
+    $("account-security-error").hidden = false;
+  } finally { clearTimeout(timer); button.disabled = false; }
+});
 // Voltar pelo histórico após sair não deve reapresentar dados financeiros.
 window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
 list().catch(error => notice(error.message, true));

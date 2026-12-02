@@ -17,7 +17,7 @@ export async function importInvoice(library: InvoiceLibrary, bytes: Uint8Array, 
 export function publicError(error: unknown): { code: string; message: string; status: number } {
   if (error instanceof PdfExtractionError) return { code: error.code, message: error.message, status: 422 };
   if (error instanceof LocalError) {
-    const status = error.code === "UNAUTHORIZED" ? 401 : error.code === "LOGIN_LIMIT" ? 429 :
+    const status = error.code === "UNAUTHORIZED" ? 401 : error.code === "RECOVERY_INVALID" ? 422 : error.code === "LOGIN_LIMIT" ? 429 :
       error.code === "AUTH_CONFIG" ? 503 : error.code === "FORBIDDEN" ? 403 : error.code === "NOT_FOUND" ? 404 :
       error.code === "TOO_LARGE" || error.code === "AUTH_TOO_LARGE" ? 413 : error.code === "BUSY" ? 409 :
       error.code === "CORRUPT_RECORD" || error.code === "STORAGE_ERROR" ? 500 : 422;

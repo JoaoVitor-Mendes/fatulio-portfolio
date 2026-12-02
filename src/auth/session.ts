@@ -13,6 +13,8 @@ export class LocalAuth {
   private attempts: number[] = [];
   private loggingIn = false;
   private revision = "";
+  private recoveryAttempts: number[] = [];
+  private recovering = false;
   constructor(directory: string, now: () => number = Date.now) { this.directory = directory; this.now = now; }
   private async credential() {
     try {
@@ -30,6 +32,14 @@ export class LocalAuth {
     this.loggingIn = true;
   }
   releaseAttempt(): void { this.loggingIn = false; }
+  reserveRecoveryAttempt(): void {
+    const now = this.now();
+    this.recoveryAttempts = this.recoveryAttempts.filter(time => now - time < LOGIN_WINDOW_MS);
+    if (this.recovering || this.recoveryAttempts.length >= LOGIN_LIMIT) throw new LocalError("LOGIN_LIMIT");
+    this.recoveryAttempts.push(now);
+    this.recovering = true;
+  }
+  releaseRecoveryAttempt(): void { this.recovering = false; }
   async login(password: string): Promise<string> {
     const credential = await this.credential();
     if (!await verifyPassword(credential, password)) throw new LocalError("UNAUTHORIZED");
