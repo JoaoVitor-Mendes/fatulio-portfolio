@@ -109,14 +109,11 @@ export async function startLocalServer(options: { root: string; port?: number; r
       }
       if (request.method === "POST" && request.headers.origin !== origin) throw new LocalError("FORBIDDEN");
       if (auth && request.method === "POST" && path === "/api/auth/recover") {
-        auth.reserveRecoveryAttempt();
-        try {
-          const parsed = z.strictObject({ code: recoveryCodeSchema, password: passwordSchema }).safeParse(await body(request, 4096, "AUTH_TOO_LARGE"));
-          if (!parsed.success) throw new LocalError("INVALID_INPUT");
-          await recoverPassword(auth.directory, parsed.data.code, parsed.data.password);
-          auth.clear(); setCookie("", 0);
-          json(response, 200, { ok: true });
-        } finally { auth.releaseRecoveryAttempt(); }
+        const parsed = z.strictObject({ code: recoveryCodeSchema, password: passwordSchema }).safeParse(await body(request, 4096, "AUTH_TOO_LARGE"));
+        if (!parsed.success) throw new LocalError("INVALID_INPUT");
+        await recoverPassword(auth.directory, parsed.data.code, parsed.data.password);
+        auth.clear(); setCookie("", 0);
+        json(response, 200, { ok: true });
         return;
       }
       if (auth && request.method === "POST" && path === "/api/auth/login") {
@@ -142,13 +139,15 @@ export async function startLocalServer(options: { root: string; port?: number; r
       }
       const asset = assets.get(path);
       if (auth && request.method === "POST" && path === "/api/auth/recovery-code") {
-        auth.reserveAttempt();
+        const parsed = z.strictObject({ password: passwordSchema }).safeParse(await body(request, 4096, "AUTH_TOO_LARGE"));
+        if (!parsed.success) throw new LocalError("INVALID_INPUT");
+        auth.reserveCodeGeneration(token);
+        let succeeded = false;
         try {
-          const parsed = z.strictObject({ password: passwordSchema }).safeParse(await body(request, 4096, "AUTH_TOO_LARGE"));
-          if (!parsed.success) throw new LocalError("INVALID_INPUT");
           const code = await generateRecoveryCode(auth.directory, parsed.data.password);
+          succeeded = true;
           json(response, 200, { code });
-        } finally { auth.releaseAttempt(); }
+        } finally { auth.releaseCodeGeneration(token, succeeded); }
         return;
       }
       if (request.method === "GET" && asset) {

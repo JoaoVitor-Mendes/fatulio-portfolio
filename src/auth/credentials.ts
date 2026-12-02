@@ -98,7 +98,7 @@ export async function generateRecoveryCode(directory: string, password: string):
   let code = "";
   await writeCredential(directory, async () => {
     const credential = await readCredential(directory);
-    if (!await verifyPassword(credential, password)) throw new LocalError("UNAUTHORIZED");
+    if (!await verifyPassword(credential, password)) throw new LocalError("PASSWORD_CONFIRMATION_FAILED");
     code = randomBytes(24).toString("hex");
     return { ...credential, recoveryHash: createHash("sha256").update(code).digest("hex") };
   });
@@ -109,10 +109,16 @@ export async function generateRecoveryCode(directory: string, password: string):
 export async function recoverPassword(directory: string, inputCode: string, password: string): Promise<void> {
   const code = recoveryCodeSchema.safeParse(inputCode);
   if (!code.success || !passwordSchema.safeParse(password).success) throw new LocalError("INVALID_INPUT");
+  const actual = createHash("sha256").update(code.data).digest();
+  const checkCode = (credential: Credential) => {
+    if (!credential.recoveryHash || !timingSafeEqual(actual, Buffer.from(credential.recoveryHash, "hex"))) throw new LocalError("RECOVERY_INVALID");
+  };
+  // Códigos falsos não tomam o lock nem iniciam a derivação cara da senha.
+  checkCode(await readCredential(directory));
   await writeCredential(directory, async () => {
     const credential = await readCredential(directory);
-    const actual = createHash("sha256").update(code.data).digest();
-    if (!credential.recoveryHash || !timingSafeEqual(actual, Buffer.from(credential.recoveryHash, "hex"))) throw new LocalError("RECOVERY_INVALID");
+    // Revalidar sob o lock impede consumo repetido ou uso após uma rotação.
+    checkCode(credential);
     return passwordCredential(password);
   });
 }

@@ -22,6 +22,10 @@ A redefinição encerra as sessões anteriores e consome o código. A senha deve
 
 O código contém 192 bits de aleatoriedade. Somente seu hash SHA-256 é armazenado junto ao verificador da senha, fora dos backups financeiros. A troca de senha e o consumo do código são gravados na mesma atualização atômica da credencial.
 
-A geração exige uma sessão autenticada e a confirmação da senha atual. A recuperação tem limite próprio de cinco tentativas em 15 minutos por instância; esse limite não bloqueia o login normal. Requisições de outros sites são recusadas e as respostas não podem ser armazenadas em cache.
+A geração exige uma sessão autenticada e a confirmação da senha atual. Confirmações incorretas têm limite de cinco tentativas em 15 minutos por sessão, independente do login; uma geração bem-sucedida limpa esse contador.
+
+A recuperação pública não acumula tentativas em um bloqueio global que terceiros possam esgotar. O hash do código de 192 bits é verificado antes de adquirir o lock de escrita ou derivar a nova senha. O código é verificado novamente sob o lock para preservar o uso único em requisições concorrentes. Os limites de tamanho e tempo de requisição continuam aplicados; isso não substitui proteção de tráfego na infraestrutura.
+
+Requisições de outros sites são recusadas e as respostas não podem ser armazenadas em cache.
 
 Contas existentes continuam usando sua senha atual após a atualização. O código não é criado automaticamente: cada titular precisa gerar e guardar o seu. Sem a senha e sem um código válido, a recuperação exige intervenção administrativa; não existe senha padrão ou redefinição anônima sem verificação.
